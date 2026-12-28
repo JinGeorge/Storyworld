@@ -47,6 +47,7 @@ class Decision(BaseModel):
     model_config = ConfigDict(extra="forbid", revalidate_instances="always", strict=True,
                               str_strip_whitespace=True, str_min_length=1)
     facts: list[str]
+    fact_actors: list[str] | None = None
     observations: dict[str, list[str]]
     caused_by: list[int]
 

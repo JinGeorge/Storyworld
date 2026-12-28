@@ -8,7 +8,7 @@
 .explorer .play { min-width:100px; margin:0 5px }
 .explorer .overview,.explorer .controls,.explorer .profile { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:24px 0 }
 .explorer h1 { font-size:clamp(46px,7vw,72px); margin:0 }
-.explorer nav { display:grid; grid-template-columns:repeat(7,1fr); gap:5px }
+.explorer nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(95px,31%),1fr)); gap:5px }
 .explorer .spread { display:grid; grid-template-columns: 30% 1fr; gap:5%; border-top:2px solid; padding-top:20px }
 .explorer .moment { display:flex; align-items:center; gap:16px; width:100%; margin:8px 0; font:19px Georgia; text-align:left }
 .explorer .moment[aria-pressed=true] span { color:#e4eadc }

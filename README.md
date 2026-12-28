@@ -48,6 +48,27 @@ Replace `<run-uuid>` with the ID printed by seed. Each seed creates an independe
 
 Set `STORYWORLD_TEST_DATABASE_URL` to run PostgreSQL tests with `./dev.ps1 test`. They create temporary schemas inside rolled-back transactions. Pull request CI provides its own database.
 
+### Record a manual turn
+
+Use `./dev.ps1 brief <run-uuid> janet` to read Janet's current view. Repeat separately for `janice` and `diane`. Give each writer only their own view. Collect all three attempts before deciding outcomes. The modeller reviews the attempts and writes a local JSON file under `.cache`. The first turn uses sequence 22. Increase it by one per period.
+
+```json
+{
+  "run": "<run-uuid>",
+  "seq": 22,
+  "entries": {
+    "janet": {"place":"work","action":"I check my thread.","outcome":"Janet found a full reel.","learned":"You have a full reel."},
+    "janice": {"place":"home","action":"I look for my keys.","outcome":"The keys were in her bag.","learned":"Your keys are in your bag."},
+    "diane": {"place":"home","action":"I open my sewing box.","outcome":"Diane lifted the lid.","learned":"The box is open."}
+  },
+  "caused_by": []
+}
+```
+
+Replace both UUID placeholders with the same run ID. Use place keys or the resident's home/work aliases. List only earlier event numbers that caused this turn in `caused_by`. Run `./dev.ps1 manual <run-uuid> .cache/turn.json` to commit one period. Reusing a stale sequence fails. The file and the reader view contain multiple perspectives and must stay separate from writer inputs.
+
+With the API and web servers running, open `/explorer?run=<run-uuid>` for playback. The plain `/explorer` route retains Experiment 02. Use the local API only on loopback. Run history has no authentication.
+
 ### Rehearse the next turn
 
 Run `./dev.ps1 rehearse <run-uuid>` to exercise the next slot with scripted writers and a scripted modeller. The rehearsal rolls back every write. Live model providers are still pending.

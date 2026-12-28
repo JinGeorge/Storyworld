@@ -67,7 +67,7 @@ def _view(conn: Connection, run: UUID, actor: str, baseline: int, slot: Slot) ->
 
 def _commit(conn: Connection, run: UUID, slot: Slot, intents: tuple[Intent, ...], decision: Decision):
     outcome = {"intents": [i.model_dump() for i in intents], "facts": decision.facts,
-               "caused_by": decision.caused_by}
+               "caused_by": decision.caused_by, "fact_actors": decision.fact_actors}
     with conn.transaction(), conn.cursor() as cur:
         # The primary key claims this slot without holding locks during provider calls.
         cur.execute("""INSERT INTO events (run_id, seq, story_date, period, actor, place, outcome)
@@ -114,6 +114,10 @@ async def advance(conn: Connection, run: UUID, writers: dict[str, CharacterWrite
     if (not decision.facts or decision.observations.keys() != views.keys()
             or not all(decision.observations.values())):
         raise ValueError("Expected resolved facts and an observation for each resident")
+    if decision.fact_actors is not None and (
+        len(decision.fact_actors) != len(decision.facts) or set(decision.fact_actors) != views.keys()
+    ):
+        raise ValueError("Expected an actor for every scene and coverage of the cast")
     causes = decision.caused_by
     if len(set(causes)) != len(causes) or any(c < 1 or c >= slot.seq for c in causes):
         raise ValueError("Causes must reference distinct earlier events")
