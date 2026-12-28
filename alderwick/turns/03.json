@@ -1,0 +1,99 @@
+{
+  "time": "2025-05-14",
+  "title": "Wednesday",
+  "moves": {
+    "janet": {
+      "to": "home",
+      "from": "18:30",
+      "until": "18:35",
+      "attempt": "I ask Beth if she fancies half an hour to herself while I take the little lad up to the swings before his bath.",
+      "pov": "He’s got this way of asking for a push even when we’re in the house. Backs up against your knees and waits for you to get hold of him under the arms. I could do with a swing myself tonight. See if I can still get my toes up level with the bar.",
+      "stops": [
+        [
+          "work",
+          "07:30",
+          "17:30"
+        ]
+      ]
+    },
+    "janice": {
+      "to": "home",
+      "from": "14:20",
+      "until": "15:00",
+      "attempt": "I put my mobile on loud on the kitchen windowsill and get the washing out on the line while I wait for Rob’s call.",
+      "pov": "There’s a pair of Martin’s work trousers in here weighs about a stone wet. I’ve had to put the prop up under them. He did say when he moved in he’d see to his own washing. Well, I wanted a full load and there they were on the landing.",
+      "stops": [
+        [
+          "school",
+          "09:30",
+          "14:00"
+        ]
+      ]
+    },
+    "diane": {
+      "to": "home",
+      "from": "17:10",
+      "until": "17:30",
+      "attempt": "I roll the lengths of satin round a cardboard tube and shift them onto the settee so Steph and I can sit up at the table for tea.",
+      "pov": "It’s only egg and chips but I do like a bit of elbow room. Last week I sat with my plate on my knee and a little dish of beetroot balanced on the arm of the chair. What possessed me, with all that ivory satin about?",
+      "stops": [
+        [
+          "work",
+          "08:45",
+          "12:30"
+        ],
+        [
+          "coop",
+          "12:45",
+          "13:05"
+        ],
+        [
+          "work",
+          "13:30",
+          "16:45"
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "at": "bell",
+      "who": [
+        "janice"
+      ],
+      "text": "Even with the wind in the sheets Janice could hear the mobile on the sill. Rob rang at twenty-three minutes to three. The clutch would come to £465 with labour and VAT. He could do it next Tuesday if she wanted him to order the kit.\n\n‘Four hundred and sixty-five. Right. Can I ring you first thing tomorrow, Rob? I’ll just have to see what I’ve got in the building society.’\n\nHe said he’d keep the slot until nine.",
+      "observed": "Rob quoted £465 all in, and will hold next Tuesday until 09:00 Thursday. You asked to call back after checking your savings. Nothing ordered yet."
+    },
+    {
+      "at": "kirk",
+      "who": [
+        "diane"
+      ],
+      "text": "The roll of satin fitted between the arms of the settee provided Diane put it in on the slant. Over egg and chips Steph asked if she was too busy to take up some curtains.\n\n‘Aye, bring them round. How many pairs are we talking, love? And you’ll have to pin one up for me so I know where you want them.’\n\nOne pair, for the front window. Steph said she’d pin one and bring them on Saturday.",
+      "observed": "You cleared the table and agreed over tea to shorten Steph’s front room curtains. One pair, one pinned for length, coming on Saturday."
+    },
+    {
+      "at": "king",
+      "who": [
+        "janet"
+      ],
+      "text": "At half past six Janet offered Beth half an hour to herself. ‘Oh, yes please. Back for seven?’ Beth knelt down to put the boy’s shoes on. He held out both hands to his grandmother. They had fifteen minutes at the swings before the walk back.",
+      "observed": "Beth took you up on it. You and the little lad had fifteen minutes on the swings and made it back for seven."
+    }
+  ],
+  "changes": [],
+  "replies": {
+    "janet": "I take his hands and off we go to the swings.",
+    "janice": "“Four hundred and sixty-five. Right. Can I ring you first thing tomorrow, Rob? I’ll just have to see what I’ve got in the building society.”",
+    "diane": "“Aye, bring them round. How many pairs are we talking, love? And you’ll have to pin one up for me so I know where you want them.”"
+  },
+  "extra": {
+    "janet": [
+      [
+        "rec",
+        "18:40",
+        "18:55"
+      ]
+    ]
+  }
+}

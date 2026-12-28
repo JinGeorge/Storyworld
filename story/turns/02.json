@@ -1,0 +1,52 @@
+{
+  "time": "18:15",
+  "title": "The passkey",
+  "moves": {
+    "mara": {
+      "to": "lobby",
+      "attempt": "I take my seat at the switchboard. ‘If anybody wants an outside line, Len, they’ll have to wait.’",
+      "pov": "Iris said to keep the line free. She didn’t say which end of it she’d be on. It’s a pity Len doesn’t come with a little brass plug on a length of brown flex. I’d pull him out for a quarter of an hour and give us all a rest."
+    },
+    "daniel": {
+      "to": "darkroom",
+      "attempt": "‘Yes, please. Tell her I’ve gone down to the darkroom.’ I knock on the door there and call, ‘Miss Vale? Daniel Shaw. May I come in?’",
+      "pov": "‘Which end of the dryer the prints come out.’ I could hear Len saying it all the way down. I’d been picturing a little packet of old snaps, the sort you get back from the chemist with the bad ones marked. It hadn’t occurred to me she might be making me a print this afternoon."
+    },
+    "elias": {
+      "to": "lobby",
+      "attempt": "I go down to Len. ‘Would you come up with the passkey? Miss Vale won’t answer the door or her telephone. I’d like you to see if she’s all right.’",
+      "pov": "I counted to twelve with my ear to the wood. On the last two rings I was willing her to pick up even if the first thing she said was that she’d burnt it. Then I saw the word DISPOSAL on the crates and had to make the choice all over again."
+    }
+  },
+  "replies": {
+    "mara": "I hold out the master to Len. ‘Knock and call out first. If there’s no answer, have a look in. Mr Rook can wait down here with me.’",
+    "elias": "I take my hand off the handle of Len’s trolley. ‘Of course. What’s to become of the things in the darkroom?’"
+  },
+  "scenes": [
+    {
+      "at": "lobby",
+      "text": "‘Yes, please,’ Daniel said to Mara. ‘Tell her I’ve gone down to the darkroom.’\n\nAs Daniel went down the back stairs, Mara settled into the chair with the price on it. ‘If anybody wants an outside line, Len, they’ll have to wait.’\n\nA hand closed over the handle of the trolley. It belonged to Arthur Rook’s son.\n\n‘Would you come up with the passkey? Miss Vale won’t answer the door or her telephone. I’d like you to see if she’s all right.’\n\n‘Mara’s got the master.’\n\nMara held the key out to Len. ‘Knock and call out first. If there’s no answer, have a look in. Mr Rook can wait down here with me.’\n\n‘Of course.’ Elias let go of the trolley. ‘What’s to become of the things in the darkroom?’\n\n‘Stripped bare by tonight. There’s a reporter gone down there, mind. Shaw.’",
+      "observed": "Mara reserved the outside line. Elias asked Len to check on Iris. Mara lent Len the master. Elias agreed to wait and asked about the darkroom. Len said it would be stripped bare tonight and that a reporter named Shaw was down there."
+    },
+    {
+      "at": "darkroom",
+      "text": "‘Miss Vale? Daniel Shaw. May I come in?’\n\nThe door stood open the width of his shoe. Through the gap he could see a fat cream telephone with EXT 6 printed on a strip of sticking plaster. Under it, at the delivery end of the print dryer, lay a folded sheet of paper. An inch of glossy black protruded.\n\nFor D. Shaw to see. Please give back to E. Rook.",
+      "observed": "Nobody answered. Through the open door you saw a folded white sheet under the darkroom phone, extension 6, with photographic paper sticking out. ‘For D. Shaw to see. Please give back to E. Rook.’ You were alone."
+    },
+    {
+      "at": "lobby",
+      "text": "Len came back with the master. He dropped it into Mara’s hand. ‘Empty. Suitcase gone too.’\n\nThe little lamp for the outside line lit up. The minute hand of the lobby clock had just fallen to the six. Mara answered.",
+      "observed": "Len reported room 304 empty, suitcase gone, and returned the master to Mara. Mara answered an outside call."
+    }
+  ],
+  "private": {
+    "mara": "Daniel left word for Iris that he was going to the darkroom, extension 6. The caller is Iris: ‘Mara, is that young Mr Shaw there? If he’s come I’d like him on the line. I’ve only got two ten-pences.’ Elias cannot hear her.",
+    "elias": "You cannot hear the caller."
+  },
+  "changes": [
+    ["master", "mara", "len"],
+    ["len", "lobby", "room304"],
+    ["len", "room304", "lobby"],
+    ["master", "len", "mara"]
+  ]
+}

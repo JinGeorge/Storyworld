@@ -1,0 +1,95 @@
+{
+  "time": "2025-05-17",
+  "title": "Saturday",
+  "moves": {
+    "janet": {
+      "to": "home",
+      "from": "14:00",
+      "until": "15:15",
+      "attempt": "I feel the flags for damp. If they’re dry I put the sheet and cloth back down, pin the trouser pieces on and get cutting, backs first.",
+      "pov": "I’ve gone round my size in red felt tip this time. Last pair I made I started off at an eighteen at the waist and came down to a fourteen at the ankle following all those blasted little dots and dashes. Took some getting my heel through.",
+      "stops": [
+        [
+          "bakery",
+          "10:15",
+          "10:25"
+        ],
+        [
+          "river",
+          "10:30",
+          "11:05"
+        ]
+      ]
+    },
+    "janice": {
+      "to": "home",
+      "from": "10:15",
+      "until": "10:45",
+      "attempt": "I ring Val to say I’m keeping off that hill till the clutch is done and ask if she’s still got the number for the guest house on West Cliff.",
+      "pov": "I can see that breakfast room now. Little silver milk jugs shaped like cows and Val pouring hers all over the cloth because she thought it came out of the mouth. Well, you would, wouldn’t you? I’d be quite happy with four nights if we could get in cheap the last week of August.",
+      "stops": [
+        [
+          "highstreet",
+          "11:20",
+          "11:45"
+        ],
+        [
+          "coop",
+          "11:50",
+          "12:10"
+        ],
+        [
+          "river",
+          "15:30",
+          "16:10"
+        ]
+      ]
+    },
+    "diane": {
+      "to": "home",
+      "from": "09:10",
+      "until": "09:15",
+      "attempt": "I text Steph to ask if she can bring the curtains about eleven and give me a hand getting the extra leaf into the dining table.",
+      "pov": "That leaf lives behind the sideboard. I can fish it out well enough with the crook of an umbrella but you want two of you to pull the table apart. Last time I did it on my own I chased the damn thing halfway to the back door.",
+      "stops": [
+        [
+          "coop",
+          "09:45",
+          "10:10"
+        ],
+        [
+          "work",
+          "14:00",
+          "16:00"
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "at": "kirk",
+      "who": [
+        "diane"
+      ],
+      "text": "Diane texted Steph about the extra leaf for the table. At eleven ten Steph arrived with the curtains in a supermarket bag, one hem pinned. With somebody at each end of the table the two halves slid apart so easily the salt cellar toppled over.",
+      "observed": "Steph arrived at 11:10, brought the curtains pinned as agreed and helped fit the table leaf."
+    },
+    {
+      "at": "bell",
+      "who": [
+        "janice"
+      ],
+      "text": "Janice rang Val to say she was keeping off the hill until the clutch was done. Did she still have the number for the guest house on West Cliff?\n\n‘Hang on. I’ve got it under W.’ There was a long rustle. ‘No, I’ve got it under H for holidays.’ Val read out the old number twice.",
+      "observed": "Val gave you the old number. No holiday dates or prices confirmed."
+    },
+    {
+      "at": "king",
+      "who": [
+        "janet"
+      ],
+      "text": "At two the flags felt dry, even in the joints. Janet pinned the backs first. By quarter past three both backs and both fronts were cut. The strip for the waistband was still attached to the remnant.",
+      "observed": "The flags dried. Both fronts and both backs are cut out, the waistband still to cut."
+    }
+  ],
+  "changes": []
+}

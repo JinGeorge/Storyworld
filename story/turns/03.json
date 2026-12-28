@@ -1,0 +1,51 @@
+{
+  "time": "18:30",
+  "title": "The extra inch",
+  "moves": {
+    "mara": {
+      "to": "lobby",
+      "attempt": "‘He’s here. Hang on.’ I ring extension six, ready to put her straight through as soon as I get Shaw.",
+      "pov": "I nearly asked her where she was. There’s a question to waste a woman’s ten pence on. As things stand I could look young Mr Rook square in the eye and swear I haven’t the faintest idea. I’d like to keep that small convenience for as long as I can."
+    },
+    "daniel": {
+      "to": "darkroom",
+      "attempt": "I lift the packet by its folded edge and open it on the driest stretch of bench I can find, keeping my fingers off the face of the print.",
+      "pov": "‘For D. Shaw to see.’ I read it twice. I used to have a little speech about how you can’t expect a reporter to know what’s private unless you tell him. I gave it up the morning I caught myself delivering it to the bathroom mirror. Whatever was in the packet, I’d have to find E. Rook."
+    },
+    "elias": {
+      "to": "darkroom",
+      "attempt": "I go down to the darkroom and call in. ‘Mr Shaw? Elias Rook. I’m missing a print from my father’s collection. Have you come across a loose proof of The Long Table?’",
+      "pov": "It took me the length of the stairs to settle on ‘from my father’s collection’. I wished I’d had the sense to use those words with the dealer. I could still feel the little ridge the telephone cord had pressed into the ball of my thumb while I listened to him adding up the figures."
+    }
+  },
+  "replies": {
+    "daniel": "I turn the print towards Elias. ‘I was asked to give you this back. Can you put a name to the man on the right?’ I pick up the receiver and hold it a little way from my ear. ‘Daniel Shaw speaking.’",
+    "elias": "I put out both hands for the print, thumbs wide for the margins. ‘That’s my father,’ I say, keeping my voice low on account of the telephone."
+  },
+  "scenes": [
+    {
+      "at": "lobby",
+      "text": "‘Mara, is that young Mr Shaw there? If he’s come I’d like him on the line. I’ve only got two ten-pences.’\n\n‘He’s here. Hang on.’\n\nMara put a plug into number six.",
+      "observed": "You rang extension 6 and put Iris through to Daniel. The outside line went clear after the coins ran out. You heard none of their conversation."
+    },
+    {
+      "at": "darkroom",
+      "text": "Daniel lifted the packet by the fold and laid it on a dry patch of the bench. There were the children from the picture in the bar, six of them on the table, the smallest in a knitted vest. And here, in an extra inch of floodwater on the right, was a man up to his waist in water with both hands under the lip of the table. Daniel knew the face from a dozen dust jackets.\n\n‘Mr Shaw? Elias Rook. I’m missing a print from my father’s collection. Have you come across a loose proof of The Long Table?’\n\nThe phone rang. Daniel turned the picture towards him. ‘I was asked to give you this back. Can you put a name to the man on the right?’\n\nHe picked up. ‘Daniel Shaw speaking.’\n\nElias put out both hands, thumbs wide for the margins. ‘That’s my father,’ he said quietly. The print passed into his hands.",
+      "observed": "Elias asked for the proof from his father’s collection. Daniel showed it to him. The extra inch shows a man waist deep in water, both hands on the table. Elias identified him as his father, Arthur Rook. Daniel returned the proof to Elias and took a call."
+    },
+    {
+      "at": "darkroom",
+      "text": "‘It’s Iris Vale. Arthur gave me the camera when he went in. I stood on the bar and told the little ones to look up. You can put my name under the photograph, Mr Shaw. I don’t want a piece about me.’\n\nThere was a scraping sound as she fed the second coin into the slot.\n\n‘If you want somebody else who was there, the little one in the vest is carrying your bags.’\n\nThe pips went again. This time the line went dead.",
+      "observed": "The call ended. Only Daniel heard the caller."
+    }
+  ],
+  "private": {
+    "mara": "Len is beside you with your pay envelope and the final sign-out sheet. The boat goes in fifteen minutes.",
+    "daniel": "Iris Vale told you: ‘Arthur gave me the camera when he went in. I stood on the bar and told the little ones to look up. You can put my name under the photograph, Mr Shaw. I don’t want a piece about me.’ She said the smallest child, wearing a knitted vest, is now the porter. No one else heard. Len is usually at the desk.",
+    "elias": "You now hold the proof. You could not hear the caller’s voice."
+  },
+  "changes": [
+    ["proof", "darkroom", "daniel"],
+    ["proof", "daniel", "elias"]
+  ]
+}

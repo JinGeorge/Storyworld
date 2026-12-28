@@ -1,0 +1,110 @@
+{
+  "mode": "daily",
+  "title": "A Week in Alderwick",
+  "venue": "Alderwick, northern England",
+  "date": "12–18 May 2025",
+  "intro": "Three residents of a town of 4,800, followed from Monday morning to Sunday night. Each day pairs a private thought with what happened next.",
+  "setting": "Alderwick, northern England. Population 4,800. A short walk across town. Regular bus to a larger town. The last return leaves at 19:20. Co-op 07–22, bakery 07–15 Mon–Sat, café 08–16, garage weekdays 08–17, library Mon/Tue/Thu/Fri 10–17 and Sat 10–13.",
+  "clock": [
+    "2025-05-12",
+    "2025-05-13",
+    "2025-05-14",
+    "2025-05-15",
+    "2025-05-16",
+    "2025-05-17",
+    "2025-05-18",
+    "2025-05-19"
+  ],
+  "weather": [
+    "Dry and mild",
+    "Cloud, light rain after 16:00",
+    "Dry and breezy",
+    "Cloud clearing at noon",
+    "Warm and dry",
+    "A shower before breakfast, then bright",
+    "Overcast, dry"
+  ],
+  "places": {
+    "king": "King Street",
+    "covers": "Pennine Covers",
+    "bell": "Janice’s house",
+    "kirk": "Kirk Row",
+    "coop": "Co-op",
+    "bakery": "Bakery",
+    "cafe": "Café",
+    "garage": "Garage",
+    "chemist": "Chemist",
+    "library": "Library",
+    "school": "Primary school",
+    "rec": "Recreation ground",
+    "surgery": "Surgery",
+    "laundry": "Launderette",
+    "pub": "Pub",
+    "river": "River path",
+    "bus": "Bus",
+    "highstreet": "High Street",
+    "val": "Val’s house",
+    "steph": "Steph’s house"
+  },
+  "writers": {
+    "janet": {
+      "name": "Janet Wray",
+      "role": "Sewing machinist",
+      "brief": "I’m 52. I do four long days at Pennine Covers on the estate, making loose covers for caravan seats. Fridays are mine, in theory. My daughter Beth and her little lad live with me in a two-bed terrace on King Street. We get on better since we agreed she’d do the cooking. I’d love a bit of space to cut out clothes again. I’m worried about the rent going up in July. I can’t drive, and the last bus back from town is twenty past seven.",
+      "at": "king",
+      "aliases": {
+        "home": "king",
+        "work": "covers"
+      }
+    },
+    "janice": {
+      "name": "Janice Bell",
+      "role": "School kitchen assistant",
+      "brief": "I’m 54. I do half nine till two at the primary, term time only. My son Martin’s back in my spare room since he split up with Leanne. We get on all right, though he’s got a knack for being in the bath when I need the loo. I’d like a week in Whitby with my sister Val, just us two like we used to. I’m a bit worried about the clutch on my Fiesta. It’s paid for and I couldn’t run to another one. Val lives out past the reservoir, nowhere near a bus.",
+      "at": "bell",
+      "aliases": {
+        "home": "bell",
+        "work": "school"
+      }
+    },
+    "diane": {
+      "name": "Diane Mercer",
+      "role": "Self-employed alterations machinist",
+      "brief": "I’m 53. I work in the front bedroom of my terrace on Kirk Row. Mostly hems and school trousers, a fair bit of bridal work this time of year. I’d like to get my dining table back. It’s covered in fabric because I can’t cut anything long upstairs. My daughter Steph rents round the corner and comes for tea on Wednesdays. She reckons I charge too little. Possibly I do. My right thumb’s getting stiff and I’m a bit worried how much work I can manage if it gets worse. I don’t drive.",
+      "at": "kirk",
+      "aliases": {
+        "home": "kirk",
+        "work": "kirk"
+      }
+    }
+  },
+  "npcs": {
+    "beth": {
+      "name": "Beth",
+      "at": "king"
+    },
+    "martin": {
+      "name": "Martin",
+      "at": "bell"
+    },
+    "sister": {
+      "name": "Val",
+      "at": "val"
+    },
+    "daughter": {
+      "name": "Steph",
+      "at": "steph"
+    },
+    "rob": {
+      "name": "Rob",
+      "at": "garage"
+    }
+  },
+  "offstage": [],
+  "items": {},
+  "modeller": [
+    "Simulate ordinary physical and social consequences. No planned plot, protagonist links, common event, convergence target or concluding beat. No sharing writer briefs.",
+    "Consider two residents in the same place only if their recorded intervals overlap at the same address. Passing someone does not imply they notice or speak. Resolve only what was attempted or already under way. Give the next writer only their own observations.",
+    "A day records one focal action and up to three routine stops. Other hours are unobserved. NPC addresses are home bases."
+  ]
+}

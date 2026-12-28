@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Table · Storyworld</title>
+<style>* { box-sizing: border-box }
+:root { --paper:#f8f5ed; --ink:#172f30; --muted:#536461; --rule:#c7c6b8; --accent:#9d4226 }
+body { margin:0 auto; padding:0 5vw; max-width:1200px; background:var(--paper); color:var(--ink); font:19px/1.64 Georgia, serif }
+button, summary { color:inherit; cursor:pointer; font:inherit }
+button { background:none; border:0; padding:0 }
+button:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+button:hover:not(:disabled), summary:hover { color:var(--accent) }
+header, .brand, .hero, .views, footer { display:flex; align-items:center; justify-content:space-between }
+header { height:70px; border-bottom:1px solid var(--rule) }
+.brand { gap:10px; font-size:23px; letter-spacing:-.045em; font-weight:bold }
+.date, .kicker, h3, time, summary, footer { font:600 12px/1.4 'Segoe UI', sans-serif }
+.kicker, h3, .date { text-transform:uppercase; letter-spacing:.15em }
+.date { color:var(--muted); font-weight:500; letter-spacing:.11em }
+.kicker, h3 { color:var(--accent) }
+.hero { padding:29px 0 24px; gap:2% }
+.copy { width:54% }
+h1, h2 { margin:0; font-weight:400; line-height:1.12; letter-spacing:-.05em }
+h1 { font-size:clamp(45px,6.2vw,76px); margin:8px 0 10px }
+.copy p { max-width:465px; font-size:18px; color:#3a4c49; margin:0; line-height:1.5 }
+.hotel { width:43%; height:auto; color:#214643 }
+.cast { width:38%; border-left:1px solid var(--rule); padding-left:5%; font:15px/1.4 'Segoe UI',sans-serif }
+.cast strong { color:var(--accent) }
+.views { border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); scroll-margin:8px }
+.views button { flex:1; padding:15px 0; position:relative; font:600 15px/1.3 'Segoe UI', sans-serif; color:var(--muted) }
+.views [aria-pressed=true] { color:var(--accent) }
+.views [aria-pressed=true]::after { content:''; height:3px; position:absolute; inset:auto 0 -1px; background:currentColor }
+.layout { display:grid; grid-template-columns:24% minmax(0,645px); padding:42px 0 65px; gap:6%; align-items:start }
+aside { position:sticky; top:32px }
+aside .kicker { color:var(--muted); margin-bottom:23px }
+.timeline { position:relative; display:grid; gap:26px }
+.timeline::before { content:''; width:1px; background:var(--rule); position:absolute; top:10px; bottom:36px; left:5px }
+.timeline button { position:relative; text-align:left; padding-left:28px; line-height:1.3; color:var(--muted) }
+.timeline button::before { position:absolute; top:5px; left:0; content:''; width:9px; height:9px; background:var(--paper); border-radius:50%; border:1px solid currentColor }
+.timeline button[aria-current=step] { color:var(--accent) }
+.timeline button[aria-current=step]::before { background:currentColor; box-shadow:0 0 0 4px var(--paper), 0 0 0 5px currentColor }
+time { display:block; margin-bottom:3px; font-size:13px; font-variant-numeric:tabular-nums; letter-spacing:.08em }
+h2 { font-size:clamp(36px,4vw,50px); margin:8px 0 26px; outline:none }
+h3 { color:var(--muted); display:flex; align-items:center; gap:14px; margin:32px 0 13px; font-size:11px }
+h3::after { content:''; flex:1; height:1px; background:var(--rule) }
+h3:first-child { margin-top:0 }
+p { margin:0 0 .9em }
+article { overflow-wrap:anywhere }
+.diary { font-size:1.14em; font-style:italic; margin-top:18px }
+details { border-block:1px solid var(--rule); font-size:17px; margin-top:25px }
+summary, footer { font-size:15px; color:var(--accent); padding:16px 0 }
+footer { margin-top:18px }
+footer button { padding:10px 0 }
+footer button:disabled { opacity:0; cursor:default }
+@media(max-width:760px) {
+  body { font-size:18px }
+  header { height:58px }
+  .date { font-size:10px; letter-spacing:.03em }
+  .brand { font-size:20px; gap:6px }
+  .brand svg { width:24px }
+  .hero { display:block; padding:24px 0 0; position:relative }
+  .copy { width:100% }
+  .cast { display:none }
+  .copy { margin-bottom:14px }
+  h1 { font-size:clamp(39px,10.5vw,60px) }
+  .copy p { font-size:16px; max-width:none }
+  .hotel { display:block; height:125px; width:100%; margin:8px auto 14px }
+  .views button { font-size:14px; padding:13px 5px }
+  .layout { display:block; padding:0 0 40px }
+  aside { position:static; margin:0 0 25px; border-bottom:1px solid var(--rule) }
+  aside .kicker, .timeline::before, .timeline button::before, .timeline span { display:none }
+  .timeline { display:flex; gap:0 }
+  .timeline button { flex:1; text-align:center; padding:13px 0 }
+  .timeline button[aria-current=step] { background:#9d422611 }
+  time { margin:0 }
+}
+@media print {
+  .views, aside, footer { display:none }
+  .layout, article[hidden] { display:block }
+  article { break-before:page }
+  article:first-child { break-before:auto }
+  body { background:white; padding:0; font-size:12pt }
+}
+</style></head>
+<body>
+<header><div class="brand"><svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5Q9 4 15 10Q21 4 28 5V21Q21 20 15 24Q9 20 2 21ZM15 10V24M6 1Q12 2 15 6Q18 2 24 1"/></svg>Storyworld</div>
+<span class="date">Friday, 23 October 1987</span></header>
+<main>
+<div class="hero"><div class="copy"><div class="kicker">The Saltmere Hotel</div>
+<h1>The Long Table</h1><p>On the Saltmere’s last night, the guest in Room 304 has been missing since noon. In an hour the last launch leaves the island.</p></div>
+<svg class="hotel" viewBox="0 0 500 232" role="img" aria-label="The Saltmere and its landing stage, seen across the water" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="etch" width="3.1" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path d="M0 0V4" stroke="currentColor" stroke-width="1.7"/>
+    </pattern>
+    <pattern id="brick" width="8" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 0H8" stroke="currentColor" stroke-width=".55"/>
+    </pattern>
+    <g id="sash" stroke="currentColor" stroke-width="1.25">
+      <path fill="#f8f5ed" d="M0 0H10V17H0Z"/>
+      <path fill="currentColor" d="M2 2H8V15H2Z"/>
+      <path stroke="#f8f5ed" stroke-width="1" d="M5 1V16M1 7H9"/>
+      <path d="M-2 18H12M-1-2H11"/>
+    </g>
+    <g id="row"><use href="#sash"/><use href="#sash" x="21"/><use href="#sash" x="42"/><use href="#sash" x="63"/></g>
+    <g id="wing">
+      <path d="M0 0H91V83H0Z" fill="#f8f5ed"/><path d="M0 0H91V83H0Z" fill="url(#brick)"/>
+      <path d="M0 3H91M0 30H91M0 55H91" stroke-width="2"/>
+      <use href="#row" x="9" y="8"/><use href="#row" x="9" y="34"/><use href="#row" x="9" y="60"/>
+    </g>
+    <path id="bird" d="M0 0q6-1 11 4q3-6 10-7" stroke-width="1.7" fill="none"/>
+    <path id="reflection" d="M0 0h48m-38 4h24m-15 5h31M0 12h15m14 4h9M15 22h13m4 6h14M8 31h16" stroke-width="1.2"/>
+  </defs>
+  <circle fill="#cb6842" cx="371" cy="80" r="49"/>
+  <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <use href="#bird" x="69" y="60"/><use href="#bird" x="93" y="46"/><use href="#bird" x="424" y="61"/>
+    <path d="M27 155q24-2 43-14l20-7 61 6 210-8 27 9 45-4 40 15" fill="url(#etch)" stroke-width=".8"/>
+    <path d="M17 159h445M42 154h34m319 0h95m-67-6h35M69 75h48m-19-5h31m277 19h41m-59 5h27" stroke-width=".75"/>
+    <g stroke-width="1.6">
+      <path d="M104 161V91l23-32h204l31 32v69Z" fill="#f8f5ed"/>
+      <path d="M97 92l27-37h210l33 37Z" fill="url(#etch)"/>
+      <path d="M118 55h220M95 92h274M100 96h263" stroke-width="3"/>
+      <path d="M144 66V39h11v25m140 2V40h11v24" fill="#f8f5ed"/>
+      <path d="M141 39h17m134 1h17" stroke-width="4"/>
+      <use href="#wing" transform="translate(105 94) scale(1.07 .82)"/><use href="#wing" transform="translate(262 94) scale(1.07 .82)"/>
+      <path d="M195 162V66l34-36 38 36v96Z" fill="#f8f5ed"/>
+      <path d="M188 70l41-45 45 45m-85 3 40-42 43 42" stroke-width="3"/>
+      <path d="M199 74h64m-68 31h72m-72 5h72M229 26V4l23 5-23 6" fill="currentColor"/>
+      <circle cx="230" cy="58" r="7"/><path d="M230 53v5l4 2"/>
+      <use href="#sash" x="204" y="81"/><use href="#sash" x="226" y="81"/><use href="#sash" x="248" y="81"/>
+      <use href="#sash" x="204" y="116"/><use href="#sash" x="226" y="116"/><use href="#sash" x="248" y="116"/>
+      <path d="M189 141h84l-8-6h-69Z" fill="currentColor"/>
+      <path d="M198 142v20m6-20v20m54-20v20m6-20v20M222 162v-19h18v19" stroke-width="2.5"/>
+      <path d="M56 168l13-10 27-8 18 5 4 6h234l3-8 22-4 24 11 17 9Z" fill="currentColor"/>
+      <path d="M360 159h105v4H360Zm14 1v18m6-16 13 15m6-15v15m26-15v14m27-13v13m8-18v-10m-56 11v-10m5 4h50"/>
+    </g>
+    <path d="M7 172h355m12 3h77m-23-4h52M30 178h177m-17 0h86m18-1h51M12 190h32m347-5h80m-406 4h51m-82 14h67m269-6h33m-4 8h41m-309 9h58m50 6h50m-90 4h23m92-11h40"/>
+    <use href="#reflection" x="110" y="180"/><use href="#reflection" x="166" y="184"/>
+    <use href="#reflection" x="215" y="179"/><use href="#reflection" x="273" y="181"/><use href="#reflection" x="324" y="184"/>
+    <path fill="currentColor" d="M26 154h45l-8 7H34Zm22-2v-15l13 15Z"/>
+  </g>
+</svg>
+</div>
+<nav aria-label="Reading perspective" class="views"><button aria-pressed="true">Shared story</button><button aria-pressed="false">Mara Venn</button><button aria-pressed="false">Daniel Shaw</button><button aria-pressed="false">Elias Rook</button></nav>
+<div class="layout">
+<aside><div class="kicker">Timeline</div>
+<nav aria-label="Choose a chapter" class="timeline"><button aria-current="step">
+    <time>18:00</time><span>Twelve rings</span></button><button aria-current="false">
+    <time>18:15</time><span>The passkey</span></button><button aria-current="false">
+    <time>18:30</time><span>The extra inch</span></button><button aria-current="false">
+    <time>18:45</time><span>The credit</span></button></nav></aside>
+<div class="reading"><div aria-live="polite"><article >
+      <div class="kicker">Chapter 01 &nbsp; / &nbsp; 18:00 – 18:15</div>
+      <h2 tabindex="-1">Twelve rings</h2>
+      <section class="view"><h3>Lobby</h3><p>By six the hotel had sold all the chairs in the lobby. Len Pike, the porter, had kept one back for Mara Venn at the switchboard. It had a paper label tied to its leg with the price it had fetched.</p><p>Mara held the ledger flat. The words ‘12.10, staff door’ came off in little grey rolls. She was sweeping them into her palm when the young man from the bar put his notebook on the counter.</p><p>‘Could you ring 304, please, and tell Miss Vale that Daniel Shaw’s downstairs for his six o’clock appointment?’</p><p>Len reached across her to put the call through.</p><h3>Third-floor landing</h3><p>On the third floor Elias Rook knocked on 304.</p><p>‘Miss Vale? Elias Rook. If you’ve finished with the print I’ll take it now. Please don’t slide it under the door.’</p><p>Down in the bar, the one picture still hanging was his father’s celebrated photograph of the flood of 1962. Six children afloat on a banquet table. The Long Table, by Arthur Rook. The print missing from Elias’s folio was a little wider than the one in the bar. He’d promised a dealer the entire collection as his father’s work.</p><p>The telephone on the other side of the door rang twelve times.</p><h3>Lobby</h3><p>‘Did she leave word, Mara?’ Len asked.</p><p>Daniel put the notebook away. ‘If she did, would you mind giving me her exact words?’</p><p>‘Nothing for Mr Shaw. Would you like to leave a message, sir?’</p><p>Len was fitting a pair of wooden crates to his trolley. DARKROOM — DISPOSAL, they said in black paint.</p><p>‘She was down there before dinner,’ he said. ‘Asked me which end of the dryer the prints come out.’</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Desk clerk &nbsp; / &nbsp; Lobby</div>
+    <div class="diary"><p>At noon I let Iris out by the staff stair. Ten minutes later I wrote it down. You could train a spaniel to do this job and within a fortnight it would be taking down the names of other dogs. She wants the line kept free at half past six. I can do that much for her.</p></div>
+    <h3>Intended action</h3><p>I hold the ledger flat with my palm and try to rub out ‘12.10, staff door’ with the rubber on my pencil.</p>
+    <h3>In the encounter</h3><p>‘Nothing for Mr Shaw,’ I say. ‘Would you like to leave a message, sir?’</p>
+    <details><summary>What Mara learned</summary>
+    <p>Len rang 304 for Daniel Shaw’s six o’clock appointment with Iris Vale. No answer.</p><p>Daniel pocketed his notebook and asked for Iris’s exact words. Mara said there was nothing for him and offered to take a message. Len, loading crates marked ‘DARKROOM — DISPOSAL’, said Iris had asked which end of the dryer the prints come out.</p><p>The pencil words rubbed out.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Local reporter &nbsp; / &nbsp; Lobby</div>
+    <div class="diary"><p>On the card I’d put a pencil line under ‘who’. Sitting in the bar at six I found my eye going back to ‘I can show you’. I wanted very badly to see what she had. I decided to leave the card in my pocket at the desk. A porter once gave me a lovely phrase and I cost him his job.</p></div>
+    <h3>Intended action</h3><p>I ask Len at the desk, ‘Could you ring 304, please, and tell Miss Vale that Daniel Shaw’s downstairs for his six o’clock appointment?’</p>
+    <h3>In the encounter</h3><p>I take my notebook off the counter and slip it back into my coat. ‘If she did, would you mind giving me her exact words?’</p>
+    <details><summary>What Daniel learned</summary>
+    <p>Len rang 304 for Daniel Shaw’s six o’clock appointment with Iris Vale. No answer.</p><p>Daniel pocketed his notebook and asked for Iris’s exact words. Mara said there was nothing for him and offered to take a message. Len, loading crates marked ‘DARKROOM — DISPOSAL’, said Iris had asked which end of the dryer the prints come out.</p><p>Mara brushed rubber crumbs off the ledger as you arrived.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Photographer’s son &nbsp; / &nbsp; Third-floor landing</div>
+    <div class="diary"><p>I kept my hand flat against the paint while I worked out how to ask her. A single grain of sand under that door could score the emulsion all the way across. It came quite easily to me to be anxious about that. I’d been trying since lunch to feel some concern for Miss Vale.</p></div>
+    <h3>Intended action</h3><p>I knock on 304. ‘Miss Vale? Elias Rook. If you’ve finished with the print I’ll take it now. Please don’t slide it under the door.’</p>
+
+    <details><summary>What Elias learned</summary>
+    <p>No reply to the knock. The telephone rang twelve times inside locked 304 and stopped. From the stairs Len was visible with crates marked ‘DARKROOM — DISPOSAL’.</p></details>
+  </section>
+    </article><article hidden>
+      <div class="kicker">Chapter 02 &nbsp; / &nbsp; 18:15 – 18:30</div>
+      <h2 tabindex="-1">The passkey</h2>
+      <section class="view"><h3>Lobby</h3><p>‘Yes, please,’ Daniel said to Mara. ‘Tell her I’ve gone down to the darkroom.’</p><p>As Daniel went down the back stairs, Mara settled into the chair with the price on it. ‘If anybody wants an outside line, Len, they’ll have to wait.’</p><p>A hand closed over the handle of the trolley. It belonged to Arthur Rook’s son.</p><p>‘Would you come up with the passkey? Miss Vale won’t answer the door or her telephone. I’d like you to see if she’s all right.’</p><p>‘Mara’s got the master.’</p><p>Mara held the key out to Len. ‘Knock and call out first. If there’s no answer, have a look in. Mr Rook can wait down here with me.’</p><p>‘Of course.’ Elias let go of the trolley. ‘What’s to become of the things in the darkroom?’</p><p>‘Stripped bare by tonight. There’s a reporter gone down there, mind. Shaw.’</p><h3>Darkroom</h3><p>‘Miss Vale? Daniel Shaw. May I come in?’</p><p>The door stood open the width of his shoe. Through the gap he could see a fat cream telephone with EXT 6 printed on a strip of sticking plaster. Under it, at the delivery end of the print dryer, lay a folded sheet of paper. An inch of glossy black protruded.</p><p>For D. Shaw to see. Please give back to E. Rook.</p><h3>Lobby</h3><p>Len came back with the master. He dropped it into Mara’s hand. ‘Empty. Suitcase gone too.’</p><p>The little lamp for the outside line lit up. The minute hand of the lobby clock had just fallen to the six. Mara answered.</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Desk clerk &nbsp; / &nbsp; Lobby</div>
+    <div class="diary"><p>Iris said to keep the line free. She didn’t say which end of it she’d be on. It’s a pity Len doesn’t come with a little brass plug on a length of brown flex. I’d pull him out for a quarter of an hour and give us all a rest.</p></div>
+    <h3>Intended action</h3><p>I take my seat at the switchboard. ‘If anybody wants an outside line, Len, they’ll have to wait.’</p>
+    <h3>In the encounter</h3><p>I hold out the master to Len. ‘Knock and call out first. If there’s no answer, have a look in. Mr Rook can wait down here with me.’</p>
+    <details><summary>What Mara learned</summary>
+    <p>Mara reserved the outside line. Elias asked Len to check on Iris. Mara lent Len the master. Elias agreed to wait and asked about the darkroom. Len said it would be stripped bare tonight and that a reporter named Shaw was down there.</p><p>Len reported room 304 empty, suitcase gone, and returned the master to Mara. Mara answered an outside call.</p><p>Daniel left word for Iris that he was going to the darkroom, extension 6. The caller is Iris: ‘Mara, is that young Mr Shaw there? If he’s come I’d like him on the line. I’ve only got two ten-pences.’ Elias cannot hear her.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Local reporter &nbsp; / &nbsp; Darkroom</div>
+    <div class="diary"><p>‘Which end of the dryer the prints come out.’ I could hear Len saying it all the way down. I’d been picturing a little packet of old snaps, the sort you get back from the chemist with the bad ones marked. It hadn’t occurred to me she might be making me a print this afternoon.</p></div>
+    <h3>Intended action</h3><p>‘Yes, please. Tell her I’ve gone down to the darkroom.’ I knock on the door there and call, ‘Miss Vale? Daniel Shaw. May I come in?’</p>
+
+    <details><summary>What Daniel learned</summary>
+    <p>Nobody answered. Through the open door you saw a folded white sheet under the darkroom phone, extension 6, with photographic paper sticking out. ‘For D. Shaw to see. Please give back to E. Rook.’ You were alone.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Photographer’s son &nbsp; / &nbsp; Lobby</div>
+    <div class="diary"><p>I counted to twelve with my ear to the wood. On the last two rings I was willing her to pick up even if the first thing she said was that she’d burnt it. Then I saw the word DISPOSAL on the crates and had to make the choice all over again.</p></div>
+    <h3>Intended action</h3><p>I go down to Len. ‘Would you come up with the passkey? Miss Vale won’t answer the door or her telephone. I’d like you to see if she’s all right.’</p>
+    <h3>In the encounter</h3><p>I take my hand off the handle of Len’s trolley. ‘Of course. What’s to become of the things in the darkroom?’</p>
+    <details><summary>What Elias learned</summary>
+    <p>Mara reserved the outside line. Elias asked Len to check on Iris. Mara lent Len the master. Elias agreed to wait and asked about the darkroom. Len said it would be stripped bare tonight and that a reporter named Shaw was down there.</p><p>Len reported room 304 empty, suitcase gone, and returned the master to Mara. Mara answered an outside call.</p><p>You cannot hear the caller.</p></details>
+  </section>
+    </article><article hidden>
+      <div class="kicker">Chapter 03 &nbsp; / &nbsp; 18:30 – 18:45</div>
+      <h2 tabindex="-1">The extra inch</h2>
+      <section class="view"><h3>Lobby</h3><p>‘Mara, is that young Mr Shaw there? If he’s come I’d like him on the line. I’ve only got two ten-pences.’</p><p>‘He’s here. Hang on.’</p><p>Mara put a plug into number six.</p><h3>Darkroom</h3><p>Daniel lifted the packet by the fold and laid it on a dry patch of the bench. There were the children from the picture in the bar, six of them on the table, the smallest in a knitted vest. And here, in an extra inch of floodwater on the right, was a man up to his waist in water with both hands under the lip of the table. Daniel knew the face from a dozen dust jackets.</p><p>‘Mr Shaw? Elias Rook. I’m missing a print from my father’s collection. Have you come across a loose proof of The Long Table?’</p><p>The phone rang. Daniel turned the picture towards him. ‘I was asked to give you this back. Can you put a name to the man on the right?’</p><p>He picked up. ‘Daniel Shaw speaking.’</p><p>Elias put out both hands, thumbs wide for the margins. ‘That’s my father,’ he said quietly. The print passed into his hands.</p><p>‘It’s Iris Vale. Arthur gave me the camera when he went in. I stood on the bar and told the little ones to look up. You can put my name under the photograph, Mr Shaw. I don’t want a piece about me.’</p><p>There was a scraping sound as she fed the second coin into the slot.</p><p>‘If you want somebody else who was there, the little one in the vest is carrying your bags.’</p><p>The pips went again. This time the line went dead.</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Desk clerk &nbsp; / &nbsp; Lobby</div>
+    <div class="diary"><p>I nearly asked her where she was. There’s a question to waste a woman’s ten pence on. As things stand I could look young Mr Rook square in the eye and swear I haven’t the faintest idea. I’d like to keep that small convenience for as long as I can.</p></div>
+    <h3>Intended action</h3><p>‘He’s here. Hang on.’ I ring extension six, ready to put her straight through as soon as I get Shaw.</p>
+
+    <details><summary>What Mara learned</summary>
+    <p>You rang extension 6 and put Iris through to Daniel. The outside line went clear after the coins ran out. You heard none of their conversation.</p><p>Len is beside you with your pay envelope and the final sign-out sheet. The boat goes in fifteen minutes.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Local reporter &nbsp; / &nbsp; Darkroom</div>
+    <div class="diary"><p>‘For D. Shaw to see.’ I read it twice. I used to have a little speech about how you can’t expect a reporter to know what’s private unless you tell him. I gave it up the morning I caught myself delivering it to the bathroom mirror. Whatever was in the packet, I’d have to find E. Rook.</p></div>
+    <h3>Intended action</h3><p>I lift the packet by its folded edge and open it on the driest stretch of bench I can find, keeping my fingers off the face of the print.</p>
+    <h3>In the encounter</h3><p>I turn the print towards Elias. ‘I was asked to give you this back. Can you put a name to the man on the right?’ I pick up the receiver and hold it a little way from my ear. ‘Daniel Shaw speaking.’</p>
+    <details><summary>What Daniel learned</summary>
+    <p>Elias asked for the proof from his father’s collection. Daniel showed it to him. The extra inch shows a man waist deep in water, both hands on the table. Elias identified him as his father, Arthur Rook. Daniel returned the proof to Elias and took a call.</p><p>The call ended. Only Daniel heard the caller.</p><p>Iris Vale told you: ‘Arthur gave me the camera when he went in. I stood on the bar and told the little ones to look up. You can put my name under the photograph, Mr Shaw. I don’t want a piece about me.’ She said the smallest child, wearing a knitted vest, is now the porter. No one else heard. Len is usually at the desk.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Photographer’s son &nbsp; / &nbsp; Darkroom</div>
+    <div class="diary"><p>It took me the length of the stairs to settle on ‘from my father’s collection’. I wished I’d had the sense to use those words with the dealer. I could still feel the little ridge the telephone cord had pressed into the ball of my thumb while I listened to him adding up the figures.</p></div>
+    <h3>Intended action</h3><p>I go down to the darkroom and call in. ‘Mr Shaw? Elias Rook. I’m missing a print from my father’s collection. Have you come across a loose proof of The Long Table?’</p>
+    <h3>In the encounter</h3><p>I put out both hands for the print, thumbs wide for the margins. ‘That’s my father,’ I say, keeping my voice low on account of the telephone.</p>
+    <details><summary>What Elias learned</summary>
+    <p>Elias asked for the proof from his father’s collection. Daniel showed it to him. The extra inch shows a man waist deep in water, both hands on the table. Elias identified him as his father, Arthur Rook. Daniel returned the proof to Elias and took a call.</p><p>The call ended. Only Daniel heard the caller.</p><p>You now hold the proof. You could not hear the caller’s voice.</p></details>
+  </section>
+    </article><article hidden>
+      <div class="kicker">Chapter 04 &nbsp; / &nbsp; 18:45 – 19:00</div>
+      <h2 tabindex="-1">The credit</h2>
+      <section class="view"><h3>Lobby</h3><p>Mara held out her hand for the envelope. ‘Let’s count it before I sign, Len.’</p><p>The wages came out right to the penny. Len was licking his thumb to get the last tenner off the desk when Daniel arrived.</p><p>‘Your name stays out of the paper. What do you remember about the moment that picture was taken? Where were you and who could you see?’</p><p>‘I was the little one in the vest. Rook was pushing us. Iris stood on the bar with his camera. She called out, “Who’d like their picture in the paper?” Six idiots looking up at once.’</p><p>‘All these years, Len,’ said Mara, ‘I’ve been looking at that picture and I never once thought to look where you were looking.’</p><h3>Darkroom</h3><p>Downstairs, Elias turned the proof face down. He wrote very lightly in pencil.</p><p>The Long Table, 1962. Arthur Rook at far right. Photographer unknown to me. E. Rook.</p><p>The A of Arthur hardly took. He went over it again.</p><h3>Lobby</h3><p>At the desk Daniel drew a box six columns wide in his notebook. In the middle he wrote The Long Table. Underneath, in his best imitation of the paper’s small square capitals, he put</p><p>PHOTOGRAPH BY IRIS VALE.</p><p>At seven the launch pulled away from the steps. The water reached the hotel a little later, in three small waves.</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Desk clerk &nbsp; / &nbsp; Lobby</div>
+    <div class="diary"><p>I catch myself wetting the tip of a finger to pick the crumbs of rubber out of the gutter of the ledger. It’s a good little trick. You can get the lot without smudging a figure. I think I’ll leave them for the next clerk.</p></div>
+    <h3>Intended action</h3><p>I hold my hand out for the envelope. ‘Let’s count it before I sign, Len.’</p>
+    <h3>In the encounter</h3><p>‘All these years, Len,’ I say, ‘I’ve been looking at that picture and I never once thought to look where you were looking.’</p>
+    <details><summary>What Mara learned</summary>
+    <p>Mara received her pay in full. Daniel promised to keep Len’s name out of the paper. Len remembered Iris on the bar with the camera, calling out to the children as Rook pushed the table. Len was the little boy in the vest.</p><p>Daniel wrote in his notebook. The last launch left at seven.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Local reporter &nbsp; / &nbsp; Lobby</div>
+    <div class="diary"><p>I wrote down ‘under the photograph’ and drew a box round it. My editor would want a thousand words on the girl who stood on the bar in her stocking feet. There, I’d invented the stocking feet already. If I could get her account checked I’d ask for two words in the same size type Arthur Rook had enjoyed for twenty-five years.</p></div>
+    <h3>Intended action</h3><p>At the desk I ask Len, ‘Your name stays out of the paper. What do you remember about the moment that picture was taken? Where were you and who could you see?’</p>
+    <h3>In the encounter</h3><p>I draw a box six columns wide in my notebook. Inside it I write The Long Table. Underneath, in my best imitation of the paper’s small square capitals, I put PHOTOGRAPH BY IRIS VALE.</p>
+    <details><summary>What Daniel learned</summary>
+    <p>Mara received her pay in full. Daniel promised to keep Len’s name out of the paper. Len remembered Iris on the bar with the camera, calling out to the children as Rook pushed the table. Len was the little boy in the vest.</p><p>Daniel wrote in his notebook. The last launch left at seven.</p><p>You pencilled in a credit for Iris. The newspaper has yet to agree to print it.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Photographer’s son &nbsp; / &nbsp; Darkroom</div>
+    <div class="diary"><p>I kept trying to reckon what the rest would fetch. There was no way of doing it. I knew which photograph the dealer wanted. You have to go very gently with a pencil or the writing will show in relief on the face of the print. The A of Arthur hardly took. I went over it again.</p></div>
+    <h3>Intended action</h3><p>I pencil a caption on the back of the proof. ‘The Long Table, 1962. Arthur Rook at far right. Photographer unknown to me. E. Rook.’</p>
+
+    <details><summary>What Elias learned</summary>
+    <p>You marked the back of the proof: ‘The Long Table, 1962. Arthur Rook at far right. Photographer unknown to me. E. Rook.’ You still have the print.</p></details>
+  </section>
+    </article></div>
+<footer><button id="prev" disabled>← Previous</button>
+<button id="next">Next chapter →</button></footer></div>
+</div></main>
+<script>'use strict';
+
+const views = [...document.querySelectorAll('.views button')];
+const chapters = [...document.querySelectorAll('.timeline button')];
+const articles = [...document.querySelectorAll('article')];
+const previous = document.getElementById('prev');
+const next = document.getElementById('next');
+let chapter = 0;
+let perspective = 0;
+
+function display(index, view, jump = false) {
+  chapter = index;
+  perspective = view;
+  views.forEach((tab, i) => tab.setAttribute('aria-pressed', String(view === i)));
+  chapters.forEach((tab, i) => tab.setAttribute('aria-current', index === i ? 'step' : 'false'));
+  articles.forEach((article, i) => {
+    article.hidden = index !== i;
+    article.querySelectorAll('.view').forEach((section, j) => { section.hidden = view !== j; });
+  });
+  previous.disabled = index === 0;
+  next.textContent = index < articles.length - 1 ? 'Next chapter →' : 'Back to start ↑';
+  if (jump || document.querySelector('.views').getBoundingClientRect().top < 0) {
+    articles[index].querySelector('h2').focus({ preventScroll: true });
+    document.querySelector('.views').scrollIntoView();
+  }
+}
+
+views.forEach((tab, i) => tab.onclick = () => display(chapter, i));
+chapters.forEach((tab, i) => tab.onclick = () => display(i, perspective));
+previous.onclick = () => display(chapter - 1, perspective, true);
+next.onclick = () => display((chapter + 1) % articles.length, perspective, true);
+display(0, 0);
+</script>
+</body></html>

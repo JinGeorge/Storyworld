@@ -1,0 +1,47 @@
+{
+  "time": "18:00",
+  "title": "Twelve rings",
+  "moves": {
+    "mara": {
+      "to": "lobby",
+      "attempt": "I hold the ledger flat with my palm and try to rub out ‘12.10, staff door’ with the rubber on my pencil.",
+      "pov": "At noon I let Iris out by the staff stair. Ten minutes later I wrote it down. You could train a spaniel to do this job and within a fortnight it would be taking down the names of other dogs. She wants the line kept free at half past six. I can do that much for her."
+    },
+    "daniel": {
+      "to": "lobby",
+      "attempt": "I ask Len at the desk, ‘Could you ring 304, please, and tell Miss Vale that Daniel Shaw’s downstairs for his six o’clock appointment?’",
+      "pov": "On the card I’d put a pencil line under ‘who’. Sitting in the bar at six I found my eye going back to ‘I can show you’. I wanted very badly to see what she had. I decided to leave the card in my pocket at the desk. A porter once gave me a lovely phrase and I cost him his job."
+    },
+    "elias": {
+      "to": "landing",
+      "attempt": "I knock on 304. ‘Miss Vale? Elias Rook. If you’ve finished with the print I’ll take it now. Please don’t slide it under the door.’",
+      "pov": "I kept my hand flat against the paint while I worked out how to ask her. A single grain of sand under that door could score the emulsion all the way across. It came quite easily to me to be anxious about that. I’d been trying since lunch to feel some concern for Miss Vale."
+    }
+  },
+  "replies": {
+    "mara": "‘Nothing for Mr Shaw,’ I say. ‘Would you like to leave a message, sir?’",
+    "daniel": "I take my notebook off the counter and slip it back into my coat. ‘If she did, would you mind giving me her exact words?’"
+  },
+  "scenes": [
+    {
+      "at": "lobby",
+      "text": "By six the hotel had sold all the chairs in the lobby. Len Pike, the porter, had kept one back for Mara Venn at the switchboard. It had a paper label tied to its leg with the price it had fetched.\n\nMara held the ledger flat. The words ‘12.10, staff door’ came off in little grey rolls. She was sweeping them into her palm when the young man from the bar put his notebook on the counter.\n\n‘Could you ring 304, please, and tell Miss Vale that Daniel Shaw’s downstairs for his six o’clock appointment?’\n\nLen reached across her to put the call through.",
+      "observed": "Len rang 304 for Daniel Shaw’s six o’clock appointment with Iris Vale. No answer."
+    },
+    {
+      "at": "landing",
+      "text": "On the third floor Elias Rook knocked on 304.\n\n‘Miss Vale? Elias Rook. If you’ve finished with the print I’ll take it now. Please don’t slide it under the door.’\n\nDown in the bar, the one picture still hanging was his father’s celebrated photograph of the flood of 1962. Six children afloat on a banquet table. The Long Table, by Arthur Rook. The print missing from Elias’s folio was a little wider than the one in the bar. He’d promised a dealer the entire collection as his father’s work.\n\nThe telephone on the other side of the door rang twelve times.",
+      "observed": "No reply to the knock. The telephone rang twelve times inside locked 304 and stopped. From the stairs Len was visible with crates marked ‘DARKROOM — DISPOSAL’."
+    },
+    {
+      "at": "lobby",
+      "text": "‘Did she leave word, Mara?’ Len asked.\n\nDaniel put the notebook away. ‘If she did, would you mind giving me her exact words?’\n\n‘Nothing for Mr Shaw. Would you like to leave a message, sir?’\n\nLen was fitting a pair of wooden crates to his trolley. DARKROOM — DISPOSAL, they said in black paint.\n\n‘She was down there before dinner,’ he said. ‘Asked me which end of the dryer the prints come out.’",
+      "observed": "Daniel pocketed his notebook and asked for Iris’s exact words. Mara said there was nothing for him and offered to take a message. Len, loading crates marked ‘DARKROOM — DISPOSAL’, said Iris had asked which end of the dryer the prints come out."
+    }
+  ],
+  "private": {
+    "mara": "The pencil words rubbed out.",
+    "daniel": "Mara brushed rubber crumbs off the ledger as you arrived."
+  },
+  "changes": []
+}

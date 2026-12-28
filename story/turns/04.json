@@ -1,0 +1,46 @@
+{
+  "time": "18:45",
+  "title": "The credit",
+  "moves": {
+    "mara": {
+      "to": "lobby",
+      "attempt": "I hold my hand out for the envelope. ‘Let’s count it before I sign, Len.’",
+      "pov": "I catch myself wetting the tip of a finger to pick the crumbs of rubber out of the gutter of the ledger. It’s a good little trick. You can get the lot without smudging a figure. I think I’ll leave them for the next clerk."
+    },
+    "daniel": {
+      "to": "lobby",
+      "attempt": "At the desk I ask Len, ‘Your name stays out of the paper. What do you remember about the moment that picture was taken? Where were you and who could you see?’",
+      "pov": "I wrote down ‘under the photograph’ and drew a box round it. My editor would want a thousand words on the girl who stood on the bar in her stocking feet. There, I’d invented the stocking feet already. If I could get her account checked I’d ask for two words in the same size type Arthur Rook had enjoyed for twenty-five years."
+    },
+    "elias": {
+      "to": "darkroom",
+      "attempt": "I pencil a caption on the back of the proof. ‘The Long Table, 1962. Arthur Rook at far right. Photographer unknown to me. E. Rook.’",
+      "pov": "I kept trying to reckon what the rest would fetch. There was no way of doing it. I knew which photograph the dealer wanted. You have to go very gently with a pencil or the writing will show in relief on the face of the print. The A of Arthur hardly took. I went over it again."
+    }
+  },
+  "replies": {
+    "mara": "‘All these years, Len,’ I say, ‘I’ve been looking at that picture and I never once thought to look where you were looking.’",
+    "daniel": "I draw a box six columns wide in my notebook. Inside it I write The Long Table. Underneath, in my best imitation of the paper’s small square capitals, I put PHOTOGRAPH BY IRIS VALE."
+  },
+  "scenes": [
+    {
+      "at": "lobby",
+      "text": "Mara held out her hand for the envelope. ‘Let’s count it before I sign, Len.’\n\nThe wages came out right to the penny. Len was licking his thumb to get the last tenner off the desk when Daniel arrived.\n\n‘Your name stays out of the paper. What do you remember about the moment that picture was taken? Where were you and who could you see?’\n\n‘I was the little one in the vest. Rook was pushing us. Iris stood on the bar with his camera. She called out, “Who’d like their picture in the paper?” Six idiots looking up at once.’\n\n‘All these years, Len,’ said Mara, ‘I’ve been looking at that picture and I never once thought to look where you were looking.’",
+      "observed": "Mara received her pay in full. Daniel promised to keep Len’s name out of the paper. Len remembered Iris on the bar with the camera, calling out to the children as Rook pushed the table. Len was the little boy in the vest."
+    },
+    {
+      "at": "darkroom",
+      "text": "Downstairs, Elias turned the proof face down. He wrote very lightly in pencil.\n\nThe Long Table, 1962. Arthur Rook at far right. Photographer unknown to me. E. Rook.\n\nThe A of Arthur hardly took. He went over it again.",
+      "observed": "You marked the back of the proof: ‘The Long Table, 1962. Arthur Rook at far right. Photographer unknown to me. E. Rook.’ You still have the print."
+    },
+    {
+      "at": "lobby",
+      "text": "At the desk Daniel drew a box six columns wide in his notebook. In the middle he wrote The Long Table. Underneath, in his best imitation of the paper’s small square capitals, he put\n\nPHOTOGRAPH BY IRIS VALE.\n\nAt seven the launch pulled away from the steps. The water reached the hotel a little later, in three small waves.",
+      "observed": "Daniel wrote in his notebook. The last launch left at seven."
+    }
+  ],
+  "private": {
+    "daniel": "You pencilled in a credit for Iris. The newspaper has yet to agree to print it."
+  },
+  "changes": []
+}

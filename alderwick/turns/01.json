@@ -1,0 +1,95 @@
+{
+  "time": "2025-05-12",
+  "title": "Monday",
+  "moves": {
+    "janet": {
+      "to": "home",
+      "from": "19:40",
+      "until": "19:55",
+      "attempt": "I get my trouser pattern down off the wardrobe and measure the bit of floor between the foot of my bed and the radiator.",
+      "pov": "What possessed me to buy a bed with a great lump of wood across the bottom? I used to let the cloth hang off the end and pull it up a bit at a time. Mind, those scissors went through a perfectly good duvet cover once. Still got the patch on it.",
+      "stops": [
+        [
+          "work",
+          "07:30",
+          "17:30"
+        ],
+        [
+          "coop",
+          "17:45",
+          "17:55"
+        ]
+      ]
+    },
+    "janice": {
+      "to": "garage",
+      "from": "14:15",
+      "until": "14:25",
+      "attempt": "I call in on foot and ask what it'd cost to have somebody take the Fiesta out and see what they reckon to the clutch.",
+      "pov": "Coming up the bank from Val’s yesterday it made a right old row in third and I was still doing twenty. I’ve got the mileage written on the back of my hand in biro. Eighty-six thousand and a bit. I don’t suppose they’ll want the bit.",
+      "stops": [
+        [
+          "school",
+          "09:30",
+          "14:00"
+        ],
+        [
+          "coop",
+          "14:35",
+          "14:50"
+        ]
+      ]
+    },
+    "diane": {
+      "to": "work",
+      "from": "10:20",
+      "until": "10:40",
+      "attempt": "I unpick the old stitching on a pair of navy school trousers to see how much length I can get out of the turn-ups.",
+      "pov": "There’s a lovely deep hem on these. Shame about that shiny line where the fold’s been. Mam used to put a drop of vinegar in the water for pressing and the whole kitchen smelt like the chippy. I’ve got some white vinegar under the sink somewhere.",
+      "stops": [
+        [
+          "work",
+          "08:30",
+          "10:20"
+        ],
+        [
+          "work",
+          "10:40",
+          "15:45"
+        ],
+        [
+          "coop",
+          "16:10",
+          "16:30"
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "at": "kirk",
+      "who": [
+        "diane"
+      ],
+      "text": "Diane eased the last of the old cotton out of the navy trousers with the point of her unpicker. An inch and three quarters on both legs. She could let them down an inch and still turn up a decent hem. The shiny line ran right round the back of each calf.",
+      "observed": "Both hems are 1¾ inches deep, enough to gain an inch. The old fold is shiny across the backs."
+    },
+    {
+      "at": "garage",
+      "who": [
+        "janice"
+      ],
+      "text": "Janice went into the garage on foot. Rob had his coat on and a mug of tea in his hand. A run up the bank would be fifteen pounds, he said. If she wanted it, he could do ten past eight tomorrow or half past three on Thursday. He left the book open while he took a drink.",
+      "observed": "Rob quoted £15 for a short test, 08:10 Tuesday or 15:30 Thursday. Neither is booked yet."
+    },
+    {
+      "at": "king",
+      "who": [
+        "janet"
+      ],
+      "text": "Janet got the trouser pattern down off the wardrobe. From the bed to the radiator she had twenty-seven inches. Measured the other way, along the foot of the bed, there were five feet clear. The paper for the back leg fitted. The cloth, folded selvedge to selvedge, would come up under the radiator.",
+      "observed": "The clear strip is 27 by 60 inches. One leg piece fits. Your usual 60-inch cloth folded in half would be three inches too wide."
+    }
+  ],
+  "changes": []
+}

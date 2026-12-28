@@ -1,0 +1,52 @@
+<svg class="hotel" viewBox="0 0 500 232" role="img" aria-label="The Saltmere and its landing stage, seen across the water" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="etch" width="3.1" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path d="M0 0V4" stroke="currentColor" stroke-width="1.7"/>
+    </pattern>
+    <pattern id="brick" width="8" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 0H8" stroke="currentColor" stroke-width=".55"/>
+    </pattern>
+    <g id="sash" stroke="currentColor" stroke-width="1.25">
+      <path fill="#f8f5ed" d="M0 0H10V17H0Z"/>
+      <path fill="currentColor" d="M2 2H8V15H2Z"/>
+      <path stroke="#f8f5ed" stroke-width="1" d="M5 1V16M1 7H9"/>
+      <path d="M-2 18H12M-1-2H11"/>
+    </g>
+    <g id="row"><use href="#sash"/><use href="#sash" x="21"/><use href="#sash" x="42"/><use href="#sash" x="63"/></g>
+    <g id="wing">
+      <path d="M0 0H91V83H0Z" fill="#f8f5ed"/><path d="M0 0H91V83H0Z" fill="url(#brick)"/>
+      <path d="M0 3H91M0 30H91M0 55H91" stroke-width="2"/>
+      <use href="#row" x="9" y="8"/><use href="#row" x="9" y="34"/><use href="#row" x="9" y="60"/>
+    </g>
+    <path id="bird" d="M0 0q6-1 11 4q3-6 10-7" stroke-width="1.7" fill="none"/>
+    <path id="reflection" d="M0 0h48m-38 4h24m-15 5h31M0 12h15m14 4h9M15 22h13m4 6h14M8 31h16" stroke-width="1.2"/>
+  </defs>
+  <circle fill="#cb6842" cx="371" cy="80" r="49"/>
+  <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <use href="#bird" x="69" y="60"/><use href="#bird" x="93" y="46"/><use href="#bird" x="424" y="61"/>
+    <path d="M27 155q24-2 43-14l20-7 61 6 210-8 27 9 45-4 40 15" fill="url(#etch)" stroke-width=".8"/>
+    <path d="M17 159h445M42 154h34m319 0h95m-67-6h35M69 75h48m-19-5h31m277 19h41m-59 5h27" stroke-width=".75"/>
+    <g stroke-width="1.6">
+      <path d="M104 161V91l23-32h204l31 32v69Z" fill="#f8f5ed"/>
+      <path d="M97 92l27-37h210l33 37Z" fill="url(#etch)"/>
+      <path d="M118 55h220M95 92h274M100 96h263" stroke-width="3"/>
+      <path d="M144 66V39h11v25m140 2V40h11v24" fill="#f8f5ed"/>
+      <path d="M141 39h17m134 1h17" stroke-width="4"/>
+      <use href="#wing" transform="translate(105 94) scale(1.07 .82)"/><use href="#wing" transform="translate(262 94) scale(1.07 .82)"/>
+      <path d="M195 162V66l34-36 38 36v96Z" fill="#f8f5ed"/>
+      <path d="M188 70l41-45 45 45m-85 3 40-42 43 42" stroke-width="3"/>
+      <path d="M199 74h64m-68 31h72m-72 5h72M229 26V4l23 5-23 6" fill="currentColor"/>
+      <circle cx="230" cy="58" r="7"/><path d="M230 53v5l4 2"/>
+      <use href="#sash" x="204" y="81"/><use href="#sash" x="226" y="81"/><use href="#sash" x="248" y="81"/>
+      <use href="#sash" x="204" y="116"/><use href="#sash" x="226" y="116"/><use href="#sash" x="248" y="116"/>
+      <path d="M189 141h84l-8-6h-69Z" fill="currentColor"/>
+      <path d="M198 142v20m6-20v20m54-20v20m6-20v20M222 162v-19h18v19" stroke-width="2.5"/>
+      <path d="M56 168l13-10 27-8 18 5 4 6h234l3-8 22-4 24 11 17 9Z" fill="currentColor"/>
+      <path d="M360 159h105v4H360Zm14 1v18m6-16 13 15m6-15v15m26-15v14m27-13v13m8-18v-10m-56 11v-10m5 4h50"/>
+    </g>
+    <path d="M7 172h355m12 3h77m-23-4h52M30 178h177m-17 0h86m18-1h51M12 190h32m347-5h80m-406 4h51m-82 14h67m269-6h33m-4 8h41m-309 9h58m50 6h50m-90 4h23m92-11h40"/>
+    <use href="#reflection" x="110" y="180"/><use href="#reflection" x="166" y="184"/>
+    <use href="#reflection" x="215" y="179"/><use href="#reflection" x="273" y="181"/><use href="#reflection" x="324" y="184"/>
+    <path fill="currentColor" d="M26 154h45l-8 7H34Zm22-2v-15l13 15Z"/>
+  </g>
+</svg>

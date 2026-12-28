@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Week in Alderwick · Storyworld</title>
+<style>* { box-sizing: border-box }
+:root { --paper:#f8f5ed; --ink:#172f30; --muted:#536461; --rule:#c7c6b8; --accent:#9d4226 }
+body { margin:0 auto; padding:0 5vw; max-width:1200px; background:var(--paper); color:var(--ink); font:19px/1.64 Georgia, serif }
+button, summary { color:inherit; cursor:pointer; font:inherit }
+button { background:none; border:0; padding:0 }
+button:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+button:hover:not(:disabled), summary:hover { color:var(--accent) }
+header, .brand, .hero, .views, footer { display:flex; align-items:center; justify-content:space-between }
+header { height:70px; border-bottom:1px solid var(--rule) }
+.brand { gap:10px; font-size:23px; letter-spacing:-.045em; font-weight:bold }
+.date, .kicker, h3, time, summary, footer { font:600 12px/1.4 'Segoe UI', sans-serif }
+.kicker, h3, .date { text-transform:uppercase; letter-spacing:.15em }
+.date { color:var(--muted); font-weight:500; letter-spacing:.11em }
+.kicker, h3 { color:var(--accent) }
+.hero { padding:29px 0 24px; gap:2% }
+.copy { width:54% }
+h1, h2 { margin:0; font-weight:400; line-height:1.12; letter-spacing:-.05em }
+h1 { font-size:clamp(45px,6.2vw,76px); margin:8px 0 10px }
+.copy p { max-width:465px; font-size:18px; color:#3a4c49; margin:0; line-height:1.5 }
+.hotel { width:43%; height:auto; color:#214643 }
+.cast { width:38%; border-left:1px solid var(--rule); padding-left:5%; font:15px/1.4 'Segoe UI',sans-serif }
+.cast strong { color:var(--accent) }
+.views { border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); scroll-margin:8px }
+.views button { flex:1; padding:15px 0; position:relative; font:600 15px/1.3 'Segoe UI', sans-serif; color:var(--muted) }
+.views [aria-pressed=true] { color:var(--accent) }
+.views [aria-pressed=true]::after { content:''; height:3px; position:absolute; inset:auto 0 -1px; background:currentColor }
+.layout { display:grid; grid-template-columns:24% minmax(0,645px); padding:42px 0 65px; gap:6%; align-items:start }
+aside { position:sticky; top:32px }
+aside .kicker { color:var(--muted); margin-bottom:23px }
+.timeline { position:relative; display:grid; gap:26px }
+.timeline::before { content:''; width:1px; background:var(--rule); position:absolute; top:10px; bottom:36px; left:5px }
+.timeline button { position:relative; text-align:left; padding-left:28px; line-height:1.3; color:var(--muted) }
+.timeline button::before { position:absolute; top:5px; left:0; content:''; width:9px; height:9px; background:var(--paper); border-radius:50%; border:1px solid currentColor }
+.timeline button[aria-current=step] { color:var(--accent) }
+.timeline button[aria-current=step]::before { background:currentColor; box-shadow:0 0 0 4px var(--paper), 0 0 0 5px currentColor }
+time { display:block; margin-bottom:3px; font-size:13px; font-variant-numeric:tabular-nums; letter-spacing:.08em }
+h2 { font-size:clamp(36px,4vw,50px); margin:8px 0 26px; outline:none }
+h3 { color:var(--muted); display:flex; align-items:center; gap:14px; margin:32px 0 13px; font-size:11px }
+h3::after { content:''; flex:1; height:1px; background:var(--rule) }
+h3:first-child { margin-top:0 }
+p { margin:0 0 .9em }
+article { overflow-wrap:anywhere }
+.diary { font-size:1.14em; font-style:italic; margin-top:18px }
+details { border-block:1px solid var(--rule); font-size:17px; margin-top:25px }
+summary, footer { font-size:15px; color:var(--accent); padding:16px 0 }
+footer { margin-top:18px }
+footer button { padding:10px 0 }
+footer button:disabled { opacity:0; cursor:default }
+@media(max-width:760px) {
+  body { font-size:18px }
+  header { height:58px }
+  .date { font-size:10px; letter-spacing:.03em }
+  .brand { font-size:20px; gap:6px }
+  .brand svg { width:24px }
+  .hero { display:block; padding:24px 0 0; position:relative }
+  .copy { width:100% }
+  .cast { display:none }
+  .copy { margin-bottom:14px }
+  h1 { font-size:clamp(39px,10.5vw,60px) }
+  .copy p { font-size:16px; max-width:none }
+  .hotel { display:block; height:125px; width:100%; margin:8px auto 14px }
+  .views button { font-size:14px; padding:13px 5px }
+  .layout { display:block; padding:0 0 40px }
+  aside { position:static; margin:0 0 25px; border-bottom:1px solid var(--rule) }
+  aside .kicker, .timeline::before, .timeline button::before, .timeline span { display:none }
+  .timeline { display:flex; gap:0 }
+  .timeline button { flex:1; text-align:center; padding:13px 0 }
+  .timeline button[aria-current=step] { background:#9d422611 }
+  time { margin:0 }
+}
+@media print {
+  .views, aside, footer { display:none }
+  .layout, article[hidden] { display:block }
+  article { break-before:page }
+  article:first-child { break-before:auto }
+  body { background:white; padding:0; font-size:12pt }
+}
+</style></head>
+<body>
+<header><div class="brand"><svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5Q9 4 15 10Q21 4 28 5V21Q21 20 15 24Q9 20 2 21ZM15 10V24M6 1Q12 2 15 6Q18 2 24 1"/></svg>Storyworld</div>
+<span class="date">12–18 May 2025</span></header>
+<main>
+<div class="hero"><div class="copy"><div class="kicker">Alderwick, northern England</div>
+<h1>A Week in Alderwick</h1><p>Three residents of a town of 4,800, followed from Monday morning to Sunday night. Each day pairs a private thought with what happened next.</p></div>
+<div class="cast"><p><strong>Janet Wray</strong><br>Sewing machinist</p><p><strong>Janice Bell</strong><br>School kitchen assistant</p><p><strong>Diane Mercer</strong><br>Self-employed alterations machinist</p></div></div>
+<nav aria-label="Reading perspective" class="views"><button aria-pressed="true">Shared story</button><button aria-pressed="false">Janet Wray</button><button aria-pressed="false">Janice Bell</button><button aria-pressed="false">Diane Mercer</button></nav>
+<div class="layout">
+<aside><div class="kicker">Timeline</div>
+<nav aria-label="Choose a chapter" class="timeline"><button aria-current="step">
+    <time>Mon</time><span>12 May</span></button><button aria-current="false">
+    <time>Tue</time><span>13 May</span></button><button aria-current="false">
+    <time>Wed</time><span>14 May</span></button><button aria-current="false">
+    <time>Thu</time><span>15 May</span></button><button aria-current="false">
+    <time>Fri</time><span>16 May</span></button><button aria-current="false">
+    <time>Sat</time><span>17 May</span></button><button aria-current="false">
+    <time>Sun</time><span>18 May</span></button></nav></aside>
+<div class="reading"><div aria-live="polite"><article >
+      <div class="kicker">Chapter 01 &nbsp; / &nbsp; Dry and mild</div>
+      <h2 tabindex="-1">Monday</h2>
+      <section class="view"><h3>10:20 · Diane Mercer · Kirk Row</h3><div class="diary"><p>There’s a lovely deep hem on these. Shame about that shiny line where the fold’s been. Mam used to put a drop of vinegar in the water for pressing and the whole kitchen smelt like the chippy. I’ve got some white vinegar under the sink somewhere.</p></div><p>Diane eased the last of the old cotton out of the navy trousers with the point of her unpicker. An inch and three quarters on both legs. She could let them down an inch and still turn up a decent hem. The shiny line ran right round the back of each calf.</p><h3>14:15 · Janice Bell · Garage</h3><div class="diary"><p>Coming up the bank from Val’s yesterday it made a right old row in third and I was still doing twenty. I’ve got the mileage written on the back of my hand in biro. Eighty-six thousand and a bit. I don’t suppose they’ll want the bit.</p></div><p>Janice went into the garage on foot. Rob had his coat on and a mug of tea in his hand. A run up the bank would be fifteen pounds, he said. If she wanted it, he could do ten past eight tomorrow or half past three on Thursday. He left the book open while he took a drink.</p><h3>19:40 · Janet Wray · King Street</h3><div class="diary"><p>What possessed me to buy a bed with a great lump of wood across the bottom? I used to let the cloth hang off the end and pull it up a bit at a time. Mind, those scissors went through a perfectly good duvet cover once. Still got the patch on it.</p></div><p>Janet got the trouser pattern down off the wardrobe. From the bed to the radiator she had twenty-seven inches. Measured the other way, along the foot of the bed, there were five feet clear. The paper for the back leg fitted. The cloth, folded selvedge to selvedge, would come up under the radiator.</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Sewing machinist &nbsp; / &nbsp; King Street</div>
+    <div class="diary"><p>What possessed me to buy a bed with a great lump of wood across the bottom? I used to let the cloth hang off the end and pull it up a bit at a time. Mind, those scissors went through a perfectly good duvet cover once. Still got the patch on it.</p></div>
+    <h3>Intended action</h3><p>I get my trouser pattern down off the wardrobe and measure the bit of floor between the foot of my bed and the radiator.</p>
+
+    <details><summary>What Janet learned</summary>
+    <p>The clear strip is 27 by 60 inches. One leg piece fits. Your usual 60-inch cloth folded in half would be three inches too wide.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">School kitchen assistant &nbsp; / &nbsp; Garage</div>
+    <div class="diary"><p>Coming up the bank from Val’s yesterday it made a right old row in third and I was still doing twenty. I’ve got the mileage written on the back of my hand in biro. Eighty-six thousand and a bit. I don’t suppose they’ll want the bit.</p></div>
+    <h3>Intended action</h3><p>I call in on foot and ask what it&#39;d cost to have somebody take the Fiesta out and see what they reckon to the clutch.</p>
+
+    <details><summary>What Janice learned</summary>
+    <p>Rob quoted £15 for a short test, 08:10 Tuesday or 15:30 Thursday. Neither is booked yet.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Self-employed alterations machinist &nbsp; / &nbsp; Kirk Row</div>
+    <div class="diary"><p>There’s a lovely deep hem on these. Shame about that shiny line where the fold’s been. Mam used to put a drop of vinegar in the water for pressing and the whole kitchen smelt like the chippy. I’ve got some white vinegar under the sink somewhere.</p></div>
+    <h3>Intended action</h3><p>I unpick the old stitching on a pair of navy school trousers to see how much length I can get out of the turn-ups.</p>
+
+    <details><summary>What Diane learned</summary>
+    <p>Both hems are 1¾ inches deep, enough to gain an inch. The old fold is shiny across the backs.</p></details>
+  </section>
+    </article><article hidden>
+      <div class="kicker">Chapter 02 &nbsp; / &nbsp; Cloud, light rain after 16:00</div>
+      <h2 tabindex="-1">Tuesday</h2>
+      <section class="view"><h3>08:00 · Janice Bell · Garage</h3><div class="diary"><p>I’ve shifted the bag of bottles off the passenger seat into the boot. They’ll roll about in there now every time he goes round a corner. Should’ve put them straight in the recycling when I took them out of Val’s. There’s a good half inch of sherry in one.</p></div><p>Rob still had the ten past eight free. The bottles knocked together once as he came back into the yard. He put a cross beside CLUTCH on a printed form. ‘Slips going up the bank. I’ll have to price the kit.’ He took the fifteen pounds and said he’d ring tomorrow after lunch.</p><h3>09:05 · Diane Mercer · Kirk Row</h3><div class="diary"><p>An inch is all she asked for. I could get another quarter if I faced them up with tape but then you’ve got the bother of matching the navy. There must be six different navies in that biscuit tin and in daylight half of them are purple.</p></div><p>Diane laid the damp cloth over one leg and gave it a little steam. Once the leg was cool, the difference showed best with both knees hanging over the edge of the ironing board. The treated side looked all right from the door. Up close it still had a pale stripe.</p><h3>11:10 · Janet Wray · Pennine Covers</h3><div class="diary"><p>There’s a noise it makes when it’s got a bellyful of fluff. You can hardly hear it for the radio and all the other machines going, but you feel it up your arms. That grey stuff I’ve been on this morning, you might as well be sewing a cat.</p></div><p>With the machine off and the needle plate up, Janet worked the brush between the teeth. The fluff came out in two strips, grey on top and a bright yellow underneath from last Thursday’s seat cushions. For the rest of the morning she could feel the motor through the bench but the little knock was gone.</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Sewing machinist &nbsp; / &nbsp; Pennine Covers</div>
+    <div class="diary"><p>There’s a noise it makes when it’s got a bellyful of fluff. You can hardly hear it for the radio and all the other machines going, but you feel it up your arms. That grey stuff I’ve been on this morning, you might as well be sewing a cat.</p></div>
+    <h3>Intended action</h3><p>I switch my machine off, take the needle plate up and have a go round the feed dogs with my little stiff brush.</p>
+
+    <details><summary>What Janet learned</summary>
+    <p>There was packed lint underneath. Once cleared, the knock stopped and the rest of the shift was routine.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">School kitchen assistant &nbsp; / &nbsp; Garage</div>
+    <div class="diary"><p>I’ve shifted the bag of bottles off the passenger seat into the boot. They’ll roll about in there now every time he goes round a corner. Should’ve put them straight in the recycling when I took them out of Val’s. There’s a good half inch of sherry in one.</p></div>
+    <h3>Intended action</h3><p>I take the Fiesta down for opening time and ask Rob if he can still fit me in at ten past for the £15 test.</p>
+
+    <details><summary>What Janice learned</summary>
+    <p>Rob fitted you in, confirmed the clutch slipped on the hill and charged £15. He said he’d ring Wednesday after lunch with a quote. You made your shift.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Self-employed alterations machinist &nbsp; / &nbsp; Kirk Row</div>
+    <div class="diary"><p>An inch is all she asked for. I could get another quarter if I faced them up with tape but then you’ve got the bother of matching the navy. There must be six different navies in that biscuit tin and in daylight half of them are purple.</p></div>
+    <h3>Intended action</h3><p>I try a little steam through a damp pressing cloth on the back of one trouser leg and leave it flat to cool before I judge the shine.</p>
+
+    <details><summary>What Diane learned</summary>
+    <p>The shine dulled. The line is almost invisible at a few paces, though it still shows close up.</p></details>
+  </section>
+    </article><article hidden>
+      <div class="kicker">Chapter 03 &nbsp; / &nbsp; Dry and breezy</div>
+      <h2 tabindex="-1">Wednesday</h2>
+      <section class="view"><h3>14:20 · Janice Bell · Janice’s house</h3><div class="diary"><p>There’s a pair of Martin’s work trousers in here weighs about a stone wet. I’ve had to put the prop up under them. He did say when he moved in he’d see to his own washing. Well, I wanted a full load and there they were on the landing.</p></div><p>Even with the wind in the sheets Janice could hear the mobile on the sill. Rob rang at twenty-three minutes to three. The clutch would come to £465 with labour and VAT. He could do it next Tuesday if she wanted him to order the kit.</p><p>‘Four hundred and sixty-five. Right. Can I ring you first thing tomorrow, Rob? I’ll just have to see what I’ve got in the building society.’</p><p>He said he’d keep the slot until nine.</p><h3>17:10 · Diane Mercer · Kirk Row</h3><div class="diary"><p>It’s only egg and chips but I do like a bit of elbow room. Last week I sat with my plate on my knee and a little dish of beetroot balanced on the arm of the chair. What possessed me, with all that ivory satin about?</p></div><p>The roll of satin fitted between the arms of the settee provided Diane put it in on the slant. Over egg and chips Steph asked if she was too busy to take up some curtains.</p><p>‘Aye, bring them round. How many pairs are we talking, love? And you’ll have to pin one up for me so I know where you want them.’</p><p>One pair, for the front window. Steph said she’d pin one and bring them on Saturday.</p><h3>18:30 · Janet Wray · King Street</h3><div class="diary"><p>He’s got this way of asking for a push even when we’re in the house. Backs up against your knees and waits for you to get hold of him under the arms. I could do with a swing myself tonight. See if I can still get my toes up level with the bar.</p></div><p>At half past six Janet offered Beth half an hour to herself. ‘Oh, yes please. Back for seven?’ Beth knelt down to put the boy’s shoes on. He held out both hands to his grandmother. They had fifteen minutes at the swings before the walk back.</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Sewing machinist &nbsp; / &nbsp; King Street</div>
+    <div class="diary"><p>He’s got this way of asking for a push even when we’re in the house. Backs up against your knees and waits for you to get hold of him under the arms. I could do with a swing myself tonight. See if I can still get my toes up level with the bar.</p></div>
+    <h3>Intended action</h3><p>I ask Beth if she fancies half an hour to herself while I take the little lad up to the swings before his bath.</p>
+    <h3>In the encounter</h3><p>I take his hands and off we go to the swings.</p>
+    <details><summary>What Janet learned</summary>
+    <p>Beth took you up on it. You and the little lad had fifteen minutes on the swings and made it back for seven.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">School kitchen assistant &nbsp; / &nbsp; Janice’s house</div>
+    <div class="diary"><p>There’s a pair of Martin’s work trousers in here weighs about a stone wet. I’ve had to put the prop up under them. He did say when he moved in he’d see to his own washing. Well, I wanted a full load and there they were on the landing.</p></div>
+    <h3>Intended action</h3><p>I put my mobile on loud on the kitchen windowsill and get the washing out on the line while I wait for Rob’s call.</p>
+    <h3>In the encounter</h3><p>“Four hundred and sixty-five. Right. Can I ring you first thing tomorrow, Rob? I’ll just have to see what I’ve got in the building society.”</p>
+    <details><summary>What Janice learned</summary>
+    <p>Rob quoted £465 all in, and will hold next Tuesday until 09:00 Thursday. You asked to call back after checking your savings. Nothing ordered yet.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Self-employed alterations machinist &nbsp; / &nbsp; Kirk Row</div>
+    <div class="diary"><p>It’s only egg and chips but I do like a bit of elbow room. Last week I sat with my plate on my knee and a little dish of beetroot balanced on the arm of the chair. What possessed me, with all that ivory satin about?</p></div>
+    <h3>Intended action</h3><p>I roll the lengths of satin round a cardboard tube and shift them onto the settee so Steph and I can sit up at the table for tea.</p>
+    <h3>In the encounter</h3><p>“Aye, bring them round. How many pairs are we talking, love? And you’ll have to pin one up for me so I know where you want them.”</p>
+    <details><summary>What Diane learned</summary>
+    <p>You cleared the table and agreed over tea to shorten Steph’s front room curtains. One pair, one pinned for length, coming on Saturday.</p></details>
+  </section>
+    </article><article hidden>
+      <div class="kicker">Chapter 04 &nbsp; / &nbsp; Cloud clearing at noon</div>
+      <h2 tabindex="-1">Thursday</h2>
+      <section class="view"><h3>08:05 · Janice Bell · Janice’s house</h3><div class="diary"><p>I’ve got £708 in the building society. That leaves me £243, and the insurance is due in July. Last year it was £286. I’ve done the subtraction twice on the white bit down the side of the gas bill, as if I might get a better answer the second time.</p></div><p>Janice rang at five past eight and told Rob to order the kit. He wanted the Fiesta at eight on Tuesday. Yes, she could pay by card on collection. He read the registration back to her, one letter at a time.</p><h3>12:35 · Diane Mercer · River path</h3><div class="diary"><p>I’ve been sitting with my shoulders up round my ears all morning sewing little pearl buttons down the back of a dress. Even out here I keep catching myself at it. There’s a little red dent in the end of my thumb where I’ve been pushing the needle through.</p></div><p>The low bench faced away from the water, towards the bowling green. A strip of it stood in the sun. Diane had it to herself for the length of a cheese sandwich. At twenty past one she was back in the front bedroom.</p><h3>20:10 · Janet Wray · King Street</h3><div class="diary"><p>I’ve got it in my head it came the week of the spring bank holiday. I can remember standing here working out how many extra hours I’d need, on the back of an envelope with a little plastic window in it. As if there’s ever any overtime in summer.</p></div><p>The blue tin stuck halfway out of the cupboard on a roll of bin bags. Under a packet of spare buttons Janet found the letter, folded into quarters. It was dated 23 May 2024. The increase had been thirty pounds a month, from the first of July. There was no date for the next review.</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Sewing machinist &nbsp; / &nbsp; King Street</div>
+    <div class="diary"><p>I’ve got it in my head it came the week of the spring bank holiday. I can remember standing here working out how many extra hours I’d need, on the back of an envelope with a little plastic window in it. As if there’s ever any overtime in summer.</p></div>
+    <h3>Intended action</h3><p>I get the blue biscuit tin down from the top kitchen cupboard and look for the date on last year’s letter about the rent.</p>
+
+    <details><summary>What Janet learned</summary>
+    <p>You found last year’s letter, dated 23 May 2024. That increase was £30 a month from 1 July. No notice of a new amount has come yet.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">School kitchen assistant &nbsp; / &nbsp; Janice’s house</div>
+    <div class="diary"><p>I’ve got £708 in the building society. That leaves me £243, and the insurance is due in July. Last year it was £286. I’ve done the subtraction twice on the white bit down the side of the gas bill, as if I might get a better answer the second time.</p></div>
+    <h3>Intended action</h3><p>I ring Rob and tell him to get the kit ordered for Tuesday. I ask what time he wants the car and whether I can pay by debit card when I collect it.</p>
+
+    <details><summary>What Janice learned</summary>
+    <p>Rob confirmed the booking for 08:00 Tuesday 20 May. The £465 is due by card on collection, nothing paid today.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Self-employed alterations machinist &nbsp; / &nbsp; River path</div>
+    <div class="diary"><p>I’ve been sitting with my shoulders up round my ears all morning sewing little pearl buttons down the back of a dress. Even out here I keep catching myself at it. There’s a little red dent in the end of my thumb where I’ve been pushing the needle through.</p></div>
+    <h3>Intended action</h3><p>I take my cheese sandwich down to the river and look for a dry bit of bench in the sun.</p>
+
+    <details><summary>What Diane learned</summary>
+    <p>You had a dry, sunny spot on the bench and a quiet lunch, then went back to work.</p></details>
+  </section>
+    </article><article hidden>
+      <div class="kicker">Chapter 05 &nbsp; / &nbsp; Warm and dry</div>
+      <h2 tabindex="-1">Friday</h2>
+      <section class="view"><h3>10:20 · Janet Wray · King Street</h3><div class="diary"><p>I’ll have to mind my knees on those flags. There’s a square of two-inch foam in the cupboard under the stairs somewhere, left over from when I did the kitchen chairs. Gorgeous colour this is out in the daylight. You’d swear it was black upstairs.</p></div><p>Janet swept the flags, shook out an old sheet and spread the navy cloth over it. The whole width lay flat. Down one side there was even room to kneel.</p><h3>11:40 · Diane Mercer · Chemist</h3><div class="diary"><p>It’s turning the key in the front door that’s just about finished me off this morning. I stood there with a bag of coat hangers over my wrist thinking, well, this is bloody silly. It’s eased up a bit now, of course, just when I want to show somebody.</p></div><p>At the chemist Diane explained that she still had to be able to pick up pins. The only thumb support on the shelf was a great padded thing. The assistant offered to check the delivery on Monday. Diane left empty-handed.</p><h3>18:15 · Janice Bell · Janice’s house</h3><div class="diary"><p>I’d reckoned on him eating at Leanne’s a couple of nights a week with the little lad. As it is I’m getting through a big milk every other day. I don’t mind feeding him. I do mind finding he’s finished the ham I’d got in for my sandwiches.</p></div><p>Over tea Janice asked Martin to put his board up from thirty pounds a week to forty. He put his fork down. ‘I can do another fiver straight off. Could we make it forty once I’ve had the two full weeks at work?’</p><p>‘Aye, that’ll do me. When’s that going to be, then, love? Just so I know what I’ve got coming in.’</p><p>He reckoned thirty-five next Friday and forty the Friday after, if he got the hours.</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Sewing machinist &nbsp; / &nbsp; King Street</div>
+    <div class="diary"><p>I’ll have to mind my knees on those flags. There’s a square of two-inch foam in the cupboard under the stairs somewhere, left over from when I did the kitchen chairs. Gorgeous colour this is out in the daylight. You’d swear it was black upstairs.</p></div>
+    <h3>Intended action</h3><p>I sweep the back yard, peg an old sheet over the washing line to give it a shake, then spread it on the flags and lay my navy cloth out on it.</p>
+
+    <details><summary>What Janet learned</summary>
+    <p>The cloth fitted flat with kneeling room on one side. No cutting yet in that half hour.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">School kitchen assistant &nbsp; / &nbsp; Janice’s house</div>
+    <div class="diary"><p>I’d reckoned on him eating at Leanne’s a couple of nights a week with the little lad. As it is I’m getting through a big milk every other day. I don’t mind feeding him. I do mind finding he’s finished the ham I’d got in for my sandwiches.</p></div>
+    <h3>Intended action</h3><p>Over tea I ask Martin if he can make his board £40 a week instead of £30 from next payday, now he’s having most of his meals here.</p>
+    <h3>In the encounter</h3><p>“Aye, that’ll do me. When’s that going to be, then, love? Just so I know what I’ve got coming in.”</p>
+    <details><summary>What Janice learned</summary>
+    <p>Martin agreed to £35 on 23 May and £40 from 30 May if he gets his full hours.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Self-employed alterations machinist &nbsp; / &nbsp; Chemist</div>
+    <div class="diary"><p>It’s turning the key in the front door that’s just about finished me off this morning. I stood there with a bag of coat hangers over my wrist thinking, well, this is bloody silly. It’s eased up a bit now, of course, just when I want to show somebody.</p></div>
+    <h3>Intended action</h3><p>I go into the chemist and ask if they’ve got anything for a stiff thumb. I explain I need to be able to pick up pins.</p>
+
+    <details><summary>What Diane learned</summary>
+    <p>No small supports to try. The assistant offered to check on Monday.</p></details>
+  </section>
+    </article><article hidden>
+      <div class="kicker">Chapter 06 &nbsp; / &nbsp; A shower before breakfast, then bright</div>
+      <h2 tabindex="-1">Saturday</h2>
+      <section class="view"><h3>09:10 · Diane Mercer · Kirk Row</h3><div class="diary"><p>That leaf lives behind the sideboard. I can fish it out well enough with the crook of an umbrella but you want two of you to pull the table apart. Last time I did it on my own I chased the damn thing halfway to the back door.</p></div><p>Diane texted Steph about the extra leaf for the table. At eleven ten Steph arrived with the curtains in a supermarket bag, one hem pinned. With somebody at each end of the table the two halves slid apart so easily the salt cellar toppled over.</p><h3>10:15 · Janice Bell · Janice’s house</h3><div class="diary"><p>I can see that breakfast room now. Little silver milk jugs shaped like cows and Val pouring hers all over the cloth because she thought it came out of the mouth. Well, you would, wouldn’t you? I’d be quite happy with four nights if we could get in cheap the last week of August.</p></div><p>Janice rang Val to say she was keeping off the hill until the clutch was done. Did she still have the number for the guest house on West Cliff?</p><p>‘Hang on. I’ve got it under W.’ There was a long rustle. ‘No, I’ve got it under H for holidays.’ Val read out the old number twice.</p><h3>14:00 · Janet Wray · King Street</h3><div class="diary"><p>I’ve gone round my size in red felt tip this time. Last pair I made I started off at an eighteen at the waist and came down to a fourteen at the ankle following all those blasted little dots and dashes. Took some getting my heel through.</p></div><p>At two the flags felt dry, even in the joints. Janet pinned the backs first. By quarter past three both backs and both fronts were cut. The strip for the waistband was still attached to the remnant.</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Sewing machinist &nbsp; / &nbsp; King Street</div>
+    <div class="diary"><p>I’ve gone round my size in red felt tip this time. Last pair I made I started off at an eighteen at the waist and came down to a fourteen at the ankle following all those blasted little dots and dashes. Took some getting my heel through.</p></div>
+    <h3>Intended action</h3><p>I feel the flags for damp. If they’re dry I put the sheet and cloth back down, pin the trouser pieces on and get cutting, backs first.</p>
+
+    <details><summary>What Janet learned</summary>
+    <p>The flags dried. Both fronts and both backs are cut out, the waistband still to cut.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">School kitchen assistant &nbsp; / &nbsp; Janice’s house</div>
+    <div class="diary"><p>I can see that breakfast room now. Little silver milk jugs shaped like cows and Val pouring hers all over the cloth because she thought it came out of the mouth. Well, you would, wouldn’t you? I’d be quite happy with four nights if we could get in cheap the last week of August.</p></div>
+    <h3>Intended action</h3><p>I ring Val to say I’m keeping off that hill till the clutch is done and ask if she’s still got the number for the guest house on West Cliff.</p>
+
+    <details><summary>What Janice learned</summary>
+    <p>Val gave you the old number. No holiday dates or prices confirmed.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Self-employed alterations machinist &nbsp; / &nbsp; Kirk Row</div>
+    <div class="diary"><p>That leaf lives behind the sideboard. I can fish it out well enough with the crook of an umbrella but you want two of you to pull the table apart. Last time I did it on my own I chased the damn thing halfway to the back door.</p></div>
+    <h3>Intended action</h3><p>I text Steph to ask if she can bring the curtains about eleven and give me a hand getting the extra leaf into the dining table.</p>
+
+    <details><summary>What Diane learned</summary>
+    <p>Steph arrived at 11:10, brought the curtains pinned as agreed and helped fit the table leaf.</p></details>
+  </section>
+    </article><article hidden>
+      <div class="kicker">Chapter 07 &nbsp; / &nbsp; Overcast, dry</div>
+      <h2 tabindex="-1">Sunday</h2>
+      <section class="view"><h3>10:30 · Janet Wray · King Street</h3><div class="diary"><p>It’s a funny thing, I can sit with my foot down on a machine four days on the trot and come Sunday all I fancy doing is sitting here with a bit of sewing. I do like having the radio where I can reach it.</p></div><p>The waistband was the only piece small enough for the kitchen table. After breakfast Janet cut it out and sat with the trouser pieces across her lap. Two loose loops of white cotton marked the point of each dart.</p><h3>10:35 · Diane Mercer · Kirk Row</h3><div class="diary"><p>She’s used three safety pins and one of those little gold ones you get on a posh clothes label. I’ve given that girl enough pins over the years to fill a tea mug. Mind you, if I had a magnet and ten minutes under my own settee I’d be rich.</p></div><p>Diane left the pins in. Eighty-three inches at the left edge, eighty-three at the right and eighty-two and a half in the middle. The little gold pin was the one in the middle.</p><h3>11:15 · Janice Bell · Janice’s house</h3><div class="diary"><p>I’ve put a ring round the Tuesday on the calendar. Bank holiday’s the Monday and I can do without trying to get through Pickering in all that traffic. Last time we went, Val wanted to stop at the garden centre on the way home and we’d a job getting her clematis in the car.</p></div><p>The number still worked. The woman at West Cliff had one twin left from Tuesday the twenty-sixth. A hundred and ten pounds a night for the room, breakfast included. Four nights came to four hundred and forty. They would need the first night’s money to secure it.</p><p>‘You can ring me back when you’ve spoken to your sister,’ she said.</p></section>
+      <section class="view" hidden>
+    <div class="kicker">Sewing machinist &nbsp; / &nbsp; King Street</div>
+    <div class="diary"><p>It’s a funny thing, I can sit with my foot down on a machine four days on the trot and come Sunday all I fancy doing is sitting here with a bit of sewing. I do like having the radio where I can reach it.</p></div>
+    <h3>Intended action</h3><p>I cut the waistband out on the kitchen table after breakfast, then sit down with a needle and white cotton to put tailor’s tacks in for the darts.</p>
+
+    <details><summary>What Janet learned</summary>
+    <p>The waistband is cut and the darts marked. The trousers are still in pieces.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">School kitchen assistant &nbsp; / &nbsp; Janice’s house</div>
+    <div class="diary"><p>I’ve put a ring round the Tuesday on the calendar. Bank holiday’s the Monday and I can do without trying to get through Pickering in all that traffic. Last time we went, Val wanted to stop at the garden centre on the way home and we’d a job getting her clematis in the car.</p></div>
+    <h3>Intended action</h3><p>I ring the West Cliff guest house to ask how much a twin room with breakfast would be for four nights from Tuesday the 26th of August, and what deposit they’d want.</p>
+
+    <details><summary>What Janice learned</summary>
+    <p>The twin is £440 total with £110 due to reserve. No booking made.</p></details>
+  </section><section class="view" hidden>
+    <div class="kicker">Self-employed alterations machinist &nbsp; / &nbsp; Kirk Row</div>
+    <div class="diary"><p>She’s used three safety pins and one of those little gold ones you get on a posh clothes label. I’ve given that girl enough pins over the years to fill a tea mug. Mind you, if I had a magnet and ten minutes under my own settee I’d be rich.</p></div>
+    <h3>Intended action</h3><p>I spread Steph’s pinned curtain out on the long table and measure the drop at both edges and down the middle before I take any pins out.</p>
+
+    <details><summary>What Diane learned</summary>
+    <p>The centre pin sits half an inch above the line between the edges. The pins are still in.</p></details>
+  </section>
+    </article></div>
+<footer><button id="prev" disabled>← Previous</button>
+<button id="next">Next chapter →</button></footer></div>
+</div></main>
+<script>'use strict';
+
+const views = [...document.querySelectorAll('.views button')];
+const chapters = [...document.querySelectorAll('.timeline button')];
+const articles = [...document.querySelectorAll('article')];
+const previous = document.getElementById('prev');
+const next = document.getElementById('next');
+let chapter = 0;
+let perspective = 0;
+
+function display(index, view, jump = false) {
+  chapter = index;
+  perspective = view;
+  views.forEach((tab, i) => tab.setAttribute('aria-pressed', String(view === i)));
+  chapters.forEach((tab, i) => tab.setAttribute('aria-current', index === i ? 'step' : 'false'));
+  articles.forEach((article, i) => {
+    article.hidden = index !== i;
+    article.querySelectorAll('.view').forEach((section, j) => { section.hidden = view !== j; });
+  });
+  previous.disabled = index === 0;
+  next.textContent = index < articles.length - 1 ? 'Next chapter →' : 'Back to start ↑';
+  if (jump || document.querySelector('.views').getBoundingClientRect().top < 0) {
+    articles[index].querySelector('h2').focus({ preventScroll: true });
+    document.querySelector('.views').scrollIntoView();
+  }
+}
+
+views.forEach((tab, i) => tab.onclick = () => display(chapter, i));
+chapters.forEach((tab, i) => tab.onclick = () => display(i, perspective));
+previous.onclick = () => display(chapter - 1, perspective, true);
+next.onclick = () => display((chapter + 1) % articles.length, perspective, true);
+display(0, 0);
+</script>
+</body></html>

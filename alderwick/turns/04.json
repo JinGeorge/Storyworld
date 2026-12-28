@@ -1,0 +1,90 @@
+{
+  "time": "2025-05-15",
+  "title": "Thursday",
+  "moves": {
+    "janet": {
+      "to": "home",
+      "from": "20:10",
+      "until": "20:25",
+      "attempt": "I get the blue biscuit tin down from the top kitchen cupboard and look for the date on last year’s letter about the rent.",
+      "pov": "I’ve got it in my head it came the week of the spring bank holiday. I can remember standing here working out how many extra hours I’d need, on the back of an envelope with a little plastic window in it. As if there’s ever any overtime in summer.",
+      "stops": [
+        [
+          "bakery",
+          "07:05",
+          "07:10"
+        ],
+        [
+          "work",
+          "07:30",
+          "17:30"
+        ]
+      ]
+    },
+    "janice": {
+      "to": "home",
+      "from": "08:05",
+      "until": "08:15",
+      "attempt": "I ring Rob and tell him to get the kit ordered for Tuesday. I ask what time he wants the car and whether I can pay by debit card when I collect it.",
+      "pov": "I’ve got £708 in the building society. That leaves me £243, and the insurance is due in July. Last year it was £286. I’ve done the subtraction twice on the white bit down the side of the gas bill, as if I might get a better answer the second time.",
+      "stops": [
+        [
+          "school",
+          "09:30",
+          "14:00"
+        ],
+        [
+          "bakery",
+          "14:10",
+          "14:15"
+        ]
+      ]
+    },
+    "diane": {
+      "to": "river",
+      "from": "12:35",
+      "until": "13:05",
+      "attempt": "I take my cheese sandwich down to the river and look for a dry bit of bench in the sun.",
+      "pov": "I’ve been sitting with my shoulders up round my ears all morning sewing little pearl buttons down the back of a dress. Even out here I keep catching myself at it. There’s a little red dent in the end of my thumb where I’ve been pushing the needle through.",
+      "stops": [
+        [
+          "work",
+          "08:30",
+          "12:15"
+        ],
+        [
+          "work",
+          "13:20",
+          "16:30"
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "at": "bell",
+      "who": [
+        "janice"
+      ],
+      "text": "Janice rang at five past eight and told Rob to order the kit. He wanted the Fiesta at eight on Tuesday. Yes, she could pay by card on collection. He read the registration back to her, one letter at a time.",
+      "observed": "Rob confirmed the booking for 08:00 Tuesday 20 May. The £465 is due by card on collection, nothing paid today."
+    },
+    {
+      "at": "river",
+      "who": [
+        "diane"
+      ],
+      "text": "The low bench faced away from the water, towards the bowling green. A strip of it stood in the sun. Diane had it to herself for the length of a cheese sandwich. At twenty past one she was back in the front bedroom.",
+      "observed": "You had a dry, sunny spot on the bench and a quiet lunch, then went back to work."
+    },
+    {
+      "at": "king",
+      "who": [
+        "janet"
+      ],
+      "text": "The blue tin stuck halfway out of the cupboard on a roll of bin bags. Under a packet of spare buttons Janet found the letter, folded into quarters. It was dated 23 May 2024. The increase had been thirty pounds a month, from the first of July. There was no date for the next review.",
+      "observed": "You found last year’s letter, dated 23 May 2024. That increase was £30 a month from 1 July. No notice of a new amount has come yet."
+    }
+  ],
+  "changes": []
+}

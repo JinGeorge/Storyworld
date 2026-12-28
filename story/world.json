@@ -1,0 +1,49 @@
+{
+  "title": "The Long Table",
+  "venue": "The Saltmere Hotel",
+  "intro": "On the Saltmere’s last night, the guest in Room 304 has been missing since noon. In an hour the last launch leaves the island.",
+  "date": "Friday, 23 October 1987",
+  "setting": "The Saltmere, a small English tidal-island hotel, closes for good tonight. Rain. Last launch at 19:00. Anyone here can reach any one of the listed places in a quarter hour. Iris Vale, once a chambermaid here, now the guest in 304, hasn’t been seen since noon. The porter is Len Pike.",
+  "clock": ["18:00", "18:15", "18:30", "18:45", "19:00"],
+  "places": {
+    "lobby": "Lobby with desk, switchboard and key rack",
+    "bar": "Bar with a framed copy of The Long Table, a famous photograph of children floating on a banquet table in the 1962 flood, credited to the late Arthur Rook",
+    "landing": "Third-floor landing outside 304",
+    "room304": "Room 304, locked",
+    "darkroom": "Old staff darkroom in the basement"
+  },
+  "offstage": ["mainland"],
+  "writers": {
+    "mara": {
+      "name": "Mara Venn",
+      "role": "Desk clerk",
+      "at": "lobby",
+      "brief": "You are the last desk clerk. You have the master key. At noon Iris slipped out via the service stair. You let her out and promised to give no one her destination. You don’t actually know where she went. You pencilled ‘12.10, staff door’ in the desk ledger. She asked that you keep the line free at half past six. Hide the trace of her exit, keep her trust and get paid for your last shift. You’re tired of tidying up other people’s messes. Sharp observational voice, dry, economical."
+    },
+    "daniel": {
+      "name": "Daniel Shaw",
+      "role": "Local reporter",
+      "at": "bar",
+      "brief": "You came to interview Iris about the anniversary of the photograph. She has missed your six o’clock appointment in the bar. You have a postcard she sent you: ‘Ask who was standing in the water. I was in service then. I can show you. I.V.’ Your editor wants a front page story, but you once printed a source’s name against their wishes and regret it. Get a verifiable account before the launch. Voice observant, self-correcting, with a reporter’s ear for phrases."
+    },
+    "elias": {
+      "name": "Elias Rook",
+      "role": "Photographer’s son",
+      "at": "landing",
+      "brief": "An uncropped proof of The Long Table went missing from your folio this morning after you showed it to Iris. You suspect she took it. The extra inch shows your father Arthur waist deep at the far end of the table, both hands occupied. You have promised a dealer the complete archive as your father’s work. You badly need the money. Get your print back before the launch. You know how to handle a photograph, less so a person. Restrained tactile voice."
+    }
+  },
+  "npcs": {
+    "len": {"name": "Len Pike", "at": "lobby", "brief": "Porter, clearing out the hotel. Saw Iris at the print dryer before noon. He was the boy in the knitted vest on the table in 1962. He remembers who called to the children to look up."},
+    "iris": {"name": "Iris Vale", "at": "mainland", "brief": "Former chambermaid. She took The Long Table with Arthur’s camera when he went into the water. The paper credited him. For the anniversary she wants her name under the picture and the print returned to Elias. She does not consent to a story about her private life."}
+  },
+  "items": {
+    "master": {"name": "Master key", "at": "mara"},
+    "proof": {"name": "Uncropped photographic proof", "at": "darkroom"},
+    "card": {"name": "Iris’s postcard", "at": "daniel"}
+  },
+  "modeller": [
+    "Iris took the proof without asking, put it inside a clean folded sheet of paper at the output end of the print dryer and caught the provisions boat. Her room is empty. The darkroom door is ajar.",
+    "At 18:30 Iris tries to call the hotel from a mainland telephone box. She asks for Daniel if the call is answered. At 19:00 the last launch leaves. No predetermined outcome for the photograph, the byline or the writers."
+  ]
+}

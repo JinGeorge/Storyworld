@@ -1,0 +1,17 @@
+body { margin:0; background:#f8f6ef; color:#183d38; font:21px/1.5 Georgia,serif }
+main { width:min(90%,960px); margin:auto }
+header,.person { display:flex; align-items:center; gap:24px }
+header { padding:20px 0; border-bottom:2px solid; justify-content:space-between }
+strong { font-size:26px; letter-spacing:-1px }
+small,h2 { color:#9a412b; font:600 12px/1.5 system-ui; text-transform:uppercase; letter-spacing:.13em }
+section { padding:54px 0 34px }
+h1 { font:400 clamp(46px,9vw,96px)/1.15 Georgia; letter-spacing:-.06em; margin:8px 0 }
+p { margin:10px 0 }
+.grid { display:grid; grid-template-columns:1.2fr 1fr; gap:9% }
+h2 { padding-bottom:15px; border-bottom:1px solid #b9c3b5 }
+.person { padding:12px 0 }
+span,footer,details { display:block; color:#50645f; font:15px/1.6 system-ui }
+details { margin-top:18px }
+summary { cursor:pointer; color:#9a412b }
+footer { margin:36px 0; padding-top:15px; border-top:1px solid #b9c3b5 }
+@media(max-width:640px){.grid{display:block}aside{margin-top:30px}}

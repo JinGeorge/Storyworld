@@ -1,0 +1,90 @@
+{
+  "time": "2025-05-13",
+  "title": "Tuesday",
+  "moves": {
+    "janet": {
+      "to": "work",
+      "from": "11:10",
+      "until": "11:20",
+      "attempt": "I switch my machine off, take the needle plate up and have a go round the feed dogs with my little stiff brush.",
+      "pov": "There’s a noise it makes when it’s got a bellyful of fluff. You can hardly hear it for the radio and all the other machines going, but you feel it up your arms. That grey stuff I’ve been on this morning, you might as well be sewing a cat.",
+      "stops": [
+        [
+          "work",
+          "07:30",
+          "11:10"
+        ],
+        [
+          "work",
+          "11:20",
+          "17:30"
+        ]
+      ]
+    },
+    "janice": {
+      "to": "garage",
+      "from": "08:00",
+      "until": "08:30",
+      "attempt": "I take the Fiesta down for opening time and ask Rob if he can still fit me in at ten past for the £15 test.",
+      "pov": "I’ve shifted the bag of bottles off the passenger seat into the boot. They’ll roll about in there now every time he goes round a corner. Should’ve put them straight in the recycling when I took them out of Val’s. There’s a good half inch of sherry in one.",
+      "stops": [
+        [
+          "school",
+          "09:30",
+          "14:00"
+        ]
+      ]
+    },
+    "diane": {
+      "to": "work",
+      "from": "09:05",
+      "until": "09:20",
+      "attempt": "I try a little steam through a damp pressing cloth on the back of one trouser leg and leave it flat to cool before I judge the shine.",
+      "pov": "An inch is all she asked for. I could get another quarter if I faced them up with tape but then you’ve got the bother of matching the navy. There must be six different navies in that biscuit tin and in daylight half of them are purple.",
+      "stops": [
+        [
+          "work",
+          "09:20",
+          "12:15"
+        ],
+        [
+          "bakery",
+          "12:25",
+          "12:35"
+        ],
+        [
+          "work",
+          "13:05",
+          "16:30"
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "at": "garage",
+      "who": [
+        "janice"
+      ],
+      "text": "Rob still had the ten past eight free. The bottles knocked together once as he came back into the yard. He put a cross beside CLUTCH on a printed form. ‘Slips going up the bank. I’ll have to price the kit.’ He took the fifteen pounds and said he’d ring tomorrow after lunch.",
+      "observed": "Rob fitted you in, confirmed the clutch slipped on the hill and charged £15. He said he’d ring Wednesday after lunch with a quote. You made your shift."
+    },
+    {
+      "at": "kirk",
+      "who": [
+        "diane"
+      ],
+      "text": "Diane laid the damp cloth over one leg and gave it a little steam. Once the leg was cool, the difference showed best with both knees hanging over the edge of the ironing board. The treated side looked all right from the door. Up close it still had a pale stripe.",
+      "observed": "The shine dulled. The line is almost invisible at a few paces, though it still shows close up."
+    },
+    {
+      "at": "covers",
+      "who": [
+        "janet"
+      ],
+      "text": "With the machine off and the needle plate up, Janet worked the brush between the teeth. The fluff came out in two strips, grey on top and a bright yellow underneath from last Thursday’s seat cushions. For the rest of the morning she could feel the motor through the bench but the little knock was gone.",
+      "observed": "There was packed lint underneath. Once cleared, the knock stopped and the rest of the shift was routine."
+    }
+  ],
+  "changes": []
+}

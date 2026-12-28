@@ -1,0 +1,77 @@
+# Storyworld
+
+Can a shared world produce a story when each character follows their own plans? Storyworld explores that question with three independent AI writers and one world modeller. The first two experiments are complete. The interactive simulator is in development.
+
+## v0.1 simulator scaffold
+
+The read-only preview loads the seven saved Alderwick days and displays the cast, locations and proposed next week. Experiment 03 has no saved turns. The previous experiment files remain the source of truth. No model credentials or database are needed to preview the setup.
+
+### Local development
+
+Dependencies are installed in this workspace. In separate PowerShell terminals at the repository root, run `./dev.ps1 api` and `./dev.ps1 web`. Visit [the setup screen](http://127.0.0.1:3000) or [API documentation](http://127.0.0.1:8000/docs). Use Ctrl+C in each terminal to stop. Run `./dev.ps1 test` for the original checks, API tests and TypeScript checks. Stop the development frontend before running `./dev.ps1 build`.
+
+For a clean installation use Node 22 or newer, npm 10 or newer, Python 3.12 or newer and uv. From the root:
+
+```sh
+uv sync --project apps/api --locked
+npm ci --prefix apps/web
+```
+
+On other platforms start the API from `apps/api` with `uv run uvicorn storyworld.main:app` and the frontend from `apps/web` with `npm run dev`. The web server reads `STORYWORLD_API_URL` from its environment, defaulting to local port 8000. No client credentials are used.
+
+### Project boundaries
+
+- [Web](apps/web/app/page.tsx) renders a server-side Next.js preview from the FastAPI scenario endpoint.
+- [API](apps/api/storyworld/main.py) checks the source dates and cast. Its response excludes private briefs and previous turns.
+- [Agent contracts](apps/api/storyworld/domain.py) define a character's perception, proposed action and the modeller's decision. The scheduler, model providers and state reconstruction are pending.
+- [Database](db/001_init.sql) defines runs, ordered events, links to earlier causes and private observations. For optional local PostgreSQL, copy `.env.example` to `.env`, set a local password, and run `docker compose up -d db`. The schema initializes an empty volume on first start. The service uses port 5433 on loopback. `docker compose down` preserves the volume. The preview does not write to it.
+
+The proposed continuation starts on Monday 19 May 2025, with morning, afternoon and evening turns. Before starting a simulation, import the confirmed Sunday state and outstanding commitments, give each writer only their own observations, and keep all new events separate from the source files.
+
+## Experiment 02 · A Week in Alderwick
+
+[Seven days](alderwick/episode.md) · [Interactive reader](alderwick/index.html) · [Findings and limits](alderwick/findings.md)
+
+Run `node world.js check --dir=alderwick` to replay the calendar and `node world.js render --dir=alderwick` to rebuild both editions. Each day records one choice per resident and timed stops. The simulator checks the actual addresses and intervals before considering encounters.
+
+## Experiment 01 · The Long Table
+
+One world modeller runs a shared clock, plays every NPC and writes the scenes. Three independent Codex subagents each write one protagonist. The first run produced **The Long Table**, a short mystery set during the Saltmere Hotel’s final hour.
+
+[Read the shared story](story/episode.md) · [Open the offline reader](story/index.html) · [Modeller instructions](MODELLER.md)
+
+Open `story/index.html` in a browser to move between the four chapters. Switch to a name to see that writer’s private prose, proposed action and encounter reply. Expand “What … learned” for the information carried forward. All three perspectives are in the reader, so keep it away from the writers during a run.
+
+| Writer | Character | Starting pressure |
+| --- | --- | --- |
+| Mara | Desk clerk | Keep a promise to a missing guest through the last shift. |
+| Daniel | Reporter | Verify a story without betraying another source. |
+| Elias | Heir to a photographic archive | Recover a missing proof before the collection is sold. |
+
+The modeller owns Len, the porter, and Iris, the missing guest. Four fifteen-minute turns run from 18:00 until the 19:00 launch. For example, a phone call initiated by Daniel at the desk becomes a ringing phone heard through a locked door by Elias. His brief omits the caller’s identity.
+
+## Run it again
+
+In this workspace, give Codex this instruction.
+
+> Follow MODELLER.md and run a fresh Saltmere episode in take-02. Be the world modeller. Use three independent subagents for Mara, Daniel and Elias. Finish the hour and render both editions.
+
+Codex provides the four agents. The local Node.js commands prepare individual prompts, group encounters, validate records and render the story. They do not call a model or launch agents on their own. Node 14.16 or newer suffices, with no packages, server or API key required for the local tools.
+
+```powershell
+node world.js check
+node world.js render
+node test.js
+```
+
+The first two commands replay the completed example in `story/`. The tests use a temporary run. To start a different take, copy only the initial conditions with `node world.js start take-02`, then add `--dir=take-02` to each subsequent command. An existing folder is never overwritten by `start`.
+
+## What the experiment covers
+
+Each writer received a separate context and sent an action plus a diary entry before the modeller resolved that turn. There were twelve independent moves and eight short encounter replies. Each pair met at least once. The world rules supplied a shared mystery and a timed phone call. The writers chose their own routes and responses.
+
+The opening rounds were coordinated in conversation and recorded in the turn files as the tools were built. The last round used the generated information for each writer and the staging and commit commands. The complete episode replays from the saved records.
+
+This prototype checks times, destinations, missing writers, scene coverage and physical custody of tracked objects. The modeller decides what a character could plausibly see, whether a locked door opens, how to settle conflicting attempts and which claims are trustworthy. Location groups are potential encounters. The tools cannot detect a secret accidentally written into a public observation. Separation is by prompt and agent instructions, with all source files in one workspace.
+
+A useful next experiment would give two characters conflicting reasons to take the same object. This run featured a voluntary handoff, so it did not test a contested outcome or a writer veto.

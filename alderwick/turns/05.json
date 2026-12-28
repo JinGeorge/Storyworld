@@ -1,0 +1,98 @@
+{
+  "time": "2025-05-16",
+  "title": "Friday",
+  "moves": {
+    "janet": {
+      "to": "home",
+      "from": "10:20",
+      "until": "10:50",
+      "attempt": "I sweep the back yard, peg an old sheet over the washing line to give it a shake, then spread it on the flags and lay my navy cloth out on it.",
+      "pov": "I’ll have to mind my knees on those flags. There’s a square of two-inch foam in the cupboard under the stairs somewhere, left over from when I did the kitchen chairs. Gorgeous colour this is out in the daylight. You’d swear it was black upstairs.",
+      "stops": [
+        [
+          "highstreet",
+          "09:15",
+          "09:35"
+        ],
+        [
+          "coop",
+          "09:35",
+          "09:55"
+        ]
+      ]
+    },
+    "janice": {
+      "to": "home",
+      "from": "18:15",
+      "until": "18:40",
+      "attempt": "Over tea I ask Martin if he can make his board £40 a week instead of £30 from next payday, now he’s having most of his meals here.",
+      "pov": "I’d reckoned on him eating at Leanne’s a couple of nights a week with the little lad. As it is I’m getting through a big milk every other day. I don’t mind feeding him. I do mind finding he’s finished the ham I’d got in for my sandwiches.",
+      "stops": [
+        [
+          "school",
+          "09:30",
+          "14:00"
+        ],
+        [
+          "coop",
+          "14:15",
+          "14:40"
+        ]
+      ]
+    },
+    "diane": {
+      "to": "chemist",
+      "from": "11:40",
+      "until": "11:55",
+      "attempt": "I go into the chemist and ask if they’ve got anything for a stiff thumb. I explain I need to be able to pick up pins.",
+      "pov": "It’s turning the key in the front door that’s just about finished me off this morning. I stood there with a bag of coat hangers over my wrist thinking, well, this is bloody silly. It’s eased up a bit now, of course, just when I want to show somebody.",
+      "stops": [
+        [
+          "work",
+          "08:30",
+          "11:25"
+        ],
+        [
+          "bakery",
+          "12:00",
+          "12:10"
+        ],
+        [
+          "work",
+          "13:00",
+          "16:15"
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "at": "king",
+      "who": [
+        "janet"
+      ],
+      "text": "Janet swept the flags, shook out an old sheet and spread the navy cloth over it. The whole width lay flat. Down one side there was even room to kneel.",
+      "observed": "The cloth fitted flat with kneeling room on one side. No cutting yet in that half hour."
+    },
+    {
+      "at": "chemist",
+      "who": [
+        "diane"
+      ],
+      "text": "At the chemist Diane explained that she still had to be able to pick up pins. The only thumb support on the shelf was a great padded thing. The assistant offered to check the delivery on Monday. Diane left empty-handed.",
+      "observed": "No small supports to try. The assistant offered to check on Monday."
+    },
+    {
+      "at": "bell",
+      "who": [
+        "janice"
+      ],
+      "text": "Over tea Janice asked Martin to put his board up from thirty pounds a week to forty. He put his fork down. ‘I can do another fiver straight off. Could we make it forty once I’ve had the two full weeks at work?’\n\n‘Aye, that’ll do me. When’s that going to be, then, love? Just so I know what I’ve got coming in.’\n\nHe reckoned thirty-five next Friday and forty the Friday after, if he got the hours.",
+      "observed": "Martin agreed to £35 on 23 May and £40 from 30 May if he gets his full hours."
+    }
+  ],
+  "changes": [],
+  "replies": {
+    "janice": "“Aye, that’ll do me. When’s that going to be, then, love? Just so I know what I’ve got coming in.”"
+  }
+}

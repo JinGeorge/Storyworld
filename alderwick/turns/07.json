@@ -1,0 +1,80 @@
+{
+  "time": "2025-05-18",
+  "title": "Sunday",
+  "moves": {
+    "janet": {
+      "to": "home",
+      "from": "10:30",
+      "until": "11:15",
+      "attempt": "I cut the waistband out on the kitchen table after breakfast, then sit down with a needle and white cotton to put tailor’s tacks in for the darts.",
+      "pov": "It’s a funny thing, I can sit with my foot down on a machine four days on the trot and come Sunday all I fancy doing is sitting here with a bit of sewing. I do like having the radio where I can reach it.",
+      "stops": [
+        [
+          "coop",
+          "15:10",
+          "15:25"
+        ]
+      ]
+    },
+    "janice": {
+      "to": "home",
+      "from": "11:15",
+      "until": "11:25",
+      "attempt": "I ring the West Cliff guest house to ask how much a twin room with breakfast would be for four nights from Tuesday the 26th of August, and what deposit they’d want.",
+      "pov": "I’ve put a ring round the Tuesday on the calendar. Bank holiday’s the Monday and I can do without trying to get through Pickering in all that traffic. Last time we went, Val wanted to stop at the garden centre on the way home and we’d a job getting her clematis in the car.",
+      "stops": [
+        [
+          "rec",
+          "14:10",
+          "14:40"
+        ],
+        [
+          "coop",
+          "14:50",
+          "15:05"
+        ]
+      ]
+    },
+    "diane": {
+      "to": "home",
+      "from": "10:35",
+      "until": "10:55",
+      "attempt": "I spread Steph’s pinned curtain out on the long table and measure the drop at both edges and down the middle before I take any pins out.",
+      "pov": "She’s used three safety pins and one of those little gold ones you get on a posh clothes label. I’ve given that girl enough pins over the years to fill a tea mug. Mind you, if I had a magnet and ten minutes under my own settee I’d be rich.",
+      "stops": [
+        [
+          "river",
+          "14:15",
+          "15:00"
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "at": "king",
+      "who": [
+        "janet"
+      ],
+      "text": "The waistband was the only piece small enough for the kitchen table. After breakfast Janet cut it out and sat with the trouser pieces across her lap. Two loose loops of white cotton marked the point of each dart.",
+      "observed": "The waistband is cut and the darts marked. The trousers are still in pieces."
+    },
+    {
+      "at": "kirk",
+      "who": [
+        "diane"
+      ],
+      "text": "Diane left the pins in. Eighty-three inches at the left edge, eighty-three at the right and eighty-two and a half in the middle. The little gold pin was the one in the middle.",
+      "observed": "The centre pin sits half an inch above the line between the edges. The pins are still in."
+    },
+    {
+      "at": "bell",
+      "who": [
+        "janice"
+      ],
+      "text": "The number still worked. The woman at West Cliff had one twin left from Tuesday the twenty-sixth. A hundred and ten pounds a night for the room, breakfast included. Four nights came to four hundred and forty. They would need the first night’s money to secure it.\n\n‘You can ring me back when you’ve spoken to your sister,’ she said.",
+      "observed": "The twin is £440 total with £110 due to reserve. No booking made."
+    }
+  ],
+  "changes": []
+}
