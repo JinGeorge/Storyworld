@@ -1,5 +1,9 @@
 # Storyworld
 
+### Storyworld Explorer
+
+Start the API and web app as described below, then open [Explorer](http://localhost:3000/explorer). Pick a day and an event to inspect its action, private thought, outcome and observation. **Follow this week** keeps one resident selected across days. Playback advances a day every six seconds and stops on Sunday. This view uses the read-only Experiment 02 archive. Its API includes private journal entries for readers and must stay separate from agent prompts.
+
 Can a shared world produce a story when each character follows their own plans? Storyworld explores that question with three independent AI writers and one world modeller. The first two experiments are complete. The interactive simulator is in development.
 
 ## v0.1 simulator scaffold
