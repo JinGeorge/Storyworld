@@ -42,3 +42,30 @@ def health() -> dict[str, str]:
 @app.get("/api/scenarios/alderwick")
 def alderwick() -> Scenario:
     return preview(SOURCE)
+
+
+@app.get("/api/experiments/02")
+def explorer() -> dict:
+    """Reader-only history. Never pass this aggregate to a character writer."""
+    scenario = preview(SOURCE)
+    world = json.loads((SOURCE / "world.json").read_text(encoding="utf-8"))
+    days = []
+    for i in range(scenario.days):
+        turn = json.loads((SOURCE / "turns" / f"{i+1:02}.json").read_text(encoding="utf-8"))
+        events = []
+        for key, move in turn["moves"].items():
+            address = world["writers"][key]["aliases"].get(move["to"], move["to"])
+            scene, = (s for s in turn["scenes"] if s["at"] == address and key in s["who"])
+            events.append({
+                "actor": key, "place": scenario.places[address],
+                "start": move["from"], "end": move["until"],
+                "action": move["attempt"], "thought": move["pov"],
+                "outcome": scene["text"], "learned": scene["observed"],
+                "reply": turn.get("replies", {}).get(key),
+            })
+        days.append({"date": turn["time"], "weather": world["weather"][i],
+                     "events": sorted(events, key=lambda e: e["start"])})
+    return {"town": scenario.town, "days": days, "people": {
+        c.key: {"name": c.name, "role": c.role, "bio": world["writers"][c.key]["brief"]}
+        for c in scenario.cast
+    }}

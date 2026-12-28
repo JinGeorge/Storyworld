@@ -1,0 +1,28 @@
+.explorer { padding-bottom:20px }
+.explorer em { font-weight:400 }
+.explorer a,.explorer button,.explorer time { font:600 14px system-ui; color:inherit }
+.explorer button { padding:12px; border:1px solid #c1c9bc; background:transparent; cursor:pointer; border-radius:5px }
+.explorer button:hover:enabled { border-color:#9a412b }
+.explorer button:disabled { opacity:.35; cursor:default }
+.explorer [aria-pressed=true],.explorer .play { background:#183d38; color:white; border-color:#183d38 }
+.explorer .play { min-width:100px; margin:0 5px }
+.explorer .overview,.explorer .controls,.explorer .profile { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:24px 0 }
+.explorer h1 { font-size:clamp(46px,7vw,72px); margin:0 }
+.explorer nav { display:grid; grid-template-columns:repeat(7,1fr); gap:5px }
+.explorer .spread { display:grid; grid-template-columns: 30% 1fr; gap:5%; border-top:2px solid; padding-top:20px }
+.explorer .moment { display:flex; align-items:center; gap:16px; width:100%; margin:8px 0; font:19px Georgia; text-align:left }
+.explorer .moment[aria-pressed=true] span { color:#e4eadc }
+.explorer article { background:#fffdf8; padding:clamp(18px,4vw,40px); border:1px solid #dadcd1; border-radius:8px; font-size:18px }
+.explorer article p { white-space:pre-line }
+.explorer h3 { margin:6px 0 0; font-size:34px; font-weight:400 }
+.explorer details { margin:0; flex:1; min-width:150px }
+.explorer .profile { align-items:baseline; margin:14px 0 }
+.explorer blockquote { font-size:21px; font-style:italic; border-left:3px solid #ad5c40; padding-left:20px; margin:24px 0 }
+.explorer h2 { padding-bottom:6px; margin-top:20px }
+@media(max-width:700px){
+  .explorer .spread { display:block; padding-top:0 }
+  .explorer nav button { padding:9px 2px; font-size:12px }
+  .explorer article { margin-top:18px }
+  .explorer .moment span { display:inline; margin-left:10px }
+  .explorer .controls { margin:16px 0 }
+}

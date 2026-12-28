@@ -53,6 +53,6 @@ export default async function Home() {
           </aside>
         </div>
       </>}
-    <footer>Read-only preview · Simulation controls are not connected.</footer>
+    <footer><a href="/explorer">Explore Experiment 02 →</a></footer>
   </main>;
 }

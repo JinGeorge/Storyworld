@@ -29,3 +29,18 @@ def test_reject_incomplete_day(tmp_path):
     last.write_text(json.dumps(turn), encoding="utf-8")
     with pytest.raises(ValueError, match="Incomplete"):
         preview(folder)
+
+
+def test_explorer_history():
+    with TestClient(app) as client:
+        data = client.get("/api/experiments/02").json()
+        assert len(data["days"]) == 7
+        for day in data["days"]:
+            events = day["events"]
+            assert len(events) == 3
+            assert {e["actor"] for e in events} == set(data["people"])
+            assert events == sorted(events, key=lambda e: e["start"])
+            assert all(e["learned"] and e["outcome"] and e["thought"] for e in events)
+        assert data["days"][0]["events"][0]["place"] == "Kirk Row"
+        assert data["days"][2]["events"][0]["reply"]
+        assert data["days"][-1]["date"] == "2025-05-18"
