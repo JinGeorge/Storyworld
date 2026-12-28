@@ -27,10 +27,26 @@ On other platforms start the API from `apps/api` with `uv run uvicorn storyworld
 
 - [Web](apps/web/app/page.tsx) renders a server-side Next.js preview from the FastAPI scenario endpoint.
 - [API](apps/api/storyworld/main.py) checks the source dates and cast. Its response excludes private briefs and previous turns.
-- [Agent contracts](apps/api/storyworld/domain.py) define a character's perception, proposed action and the modeller's decision. The scheduler, model providers and state reconstruction are pending.
+- [Agent contracts](apps/api/storyworld/domain.py) define a character's perception, proposed action and the modeller's decision. The scheduler and model providers are pending.
 - [Database](db/001_init.sql) defines runs, ordered events, links to earlier causes and private observations. For optional local PostgreSQL, copy `.env.example` to `.env`, set a local password, and run `docker compose up -d db`. The schema initializes an empty volume on first start. The service uses port 5433 on loopback. `docker compose down` preserves the volume. The preview does not write to it.
 
-The proposed continuation starts on Monday 19 May 2025, with morning, afternoon and evening turns. Before starting a simulation, import the confirmed Sunday state and outstanding commitments, give each writer only their own observations, and keep all new events separate from the source files.
+### Start a Monday run
+
+Once the local database above is configured, run these commands from the repository root in PowerShell. Use a plain, unquoted password in the local `.env` file or set `STORYWORLD_DATABASE_URL` to override the local connection.
+
+```powershell
+docker compose up -d --wait db
+./dev.ps1 seed
+./dev.ps1 verify <run-uuid>
+```
+
+Replace `<run-uuid>` with the ID printed by seed. Each seed creates an independent run. Verify reopens the saved Monday morning views without reading the archive or advancing time. On other platforms set `STORYWORLD_DATABASE_URL` and run `uv run python -m storyworld.runs` from `apps/api`, adding `--verify <run-uuid>` to check a run.
+
+[The importer](snapshot.js) replays Experiment 02 through Sunday 18 May 2025. It keeps all 64 visits and orders the 21 focal events by date and local start time. Afternoon begins at noon and evening at 18:00. The last recorded stops do not establish overnight locations. The pending list is manually reviewed against the source days and must be reviewed again if the story changes.
+
+[Run storage](apps/api/storyworld/runs.py) saves the snapshot, events and observations in one transaction. The first new event will be sequence 22. Only pass the result of `monday_view(conn, run_id, actor)` to a writer. The snapshot and reader history contain private information across the cast. The setup page remains a preview independent of saved runs.
+
+Set `STORYWORLD_TEST_DATABASE_URL` to run PostgreSQL tests with `./dev.ps1 test`. They create temporary schemas inside rolled-back transactions. Pull request CI provides its own database.
 
 ## Experiment 02 · A Week in Alderwick
 
