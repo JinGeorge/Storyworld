@@ -48,6 +48,14 @@ Replace `<run-uuid>` with the ID printed by seed. Each seed creates an independe
 
 Set `STORYWORLD_TEST_DATABASE_URL` to run PostgreSQL tests with `./dev.ps1 test`. They create temporary schemas inside rolled-back transactions. Pull request CI provides its own database.
 
+### Rehearse the next turn
+
+Run `./dev.ps1 rehearse <run-uuid>` to exercise the next slot with scripted writers and a scripted modeller. The rehearsal rolls back every write. Live model providers are still pending.
+
+The [scheduler](apps/api/storyworld/scheduler.py) exposes `await advance(conn, run_id, writers, modeller)`. Pass an idle psycopg connection, a UUID, a dictionary of independent writers keyed by resident, and a world modeller. Each writer receives only their own view. All three propose concurrently before the modeller sees the combined intents, initial snapshot and ordered event history. The modeller must distinguish attempted actions from resolved facts and keep each observation appropriate for its recipient.
+
+One resolved period creates one event containing the three intents and shared facts, with separate causal links and private observations. The next call resumes from saved history. The clock advances through morning, afternoon and evening from 19 to 25 May. After Sunday evening the function returns `None`. A failed turn can be retried. A competing save raises `StaleTurn` so the caller can discard its proposals and check the new time before continuing.
+
 ## Experiment 02 · A Week in Alderwick
 
 [Seven days](alderwick/episode.md) · [Interactive reader](alderwick/index.html) · [Findings and limits](alderwick/findings.md)

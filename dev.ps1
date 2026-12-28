@@ -1,4 +1,4 @@
-param([ValidateSet('api','web','build','test','seed','verify')][string]$Task = 'test', [string]$RunId)
+param([ValidateSet('api','web','build','test','seed','verify','rehearse')][string]$Task = 'test', [string]$RunId)
 $ErrorActionPreference = 'Stop'
 $node = (Get-Command node).Source
 if ([int](& $node -p "process.versions.node.split('.')[0]") -lt 22) {
@@ -13,7 +13,7 @@ Push-Location $PSScriptRoot
 try {
     $env:Path = "$(Split-Path $node);$oldPath"
     switch ($Task) {
-        { $_ -in 'seed','verify' } {
+        { $_ -in 'seed','verify','rehearse' } {
             if (!$env:STORYWORLD_DATABASE_URL) {
                 $password = (Get-Content .env | Where-Object { $_ -match '^POSTGRES_PASSWORD=' }) -replace '^POSTGRES_PASSWORD=', ''
                 if (!$password) { throw 'Set POSTGRES_PASSWORD in .env first.' }
@@ -25,7 +25,12 @@ try {
                 $options = @('--verify', $RunId)
             }
             Set-Location apps/api
-            & $python -m storyworld.runs @options
+            if ($Task -eq 'rehearse') {
+                if (!$RunId) { throw 'Specify a run UUID.' }
+                & $python -m storyworld.rehearse $RunId
+            } else {
+                & $python -m storyworld.runs @options
+            }
         }
         'api' { & $python -m uvicorn storyworld.main:app --app-dir apps/api --host 127.0.0.1 --port 8000 }
         'web' { Set-Location apps/web; & $node node_modules/next/dist/bin/next dev --webpack -H 127.0.0.1 }
