@@ -24,6 +24,7 @@ def history(conn, run: UUID) -> dict:
                                 learned=observations[event["seq"], key].removeprefix(prefix),
                                 start=event["period"].capitalize(), end="", thought=None, reply=None))
         periods.append(dict(date=event["day"], period=event["period"].capitalize(), events=moments))
-    return dict(town="Alderwick", days=periods, people={
+    return dict(town=initial["title"], label=initial["label"], key=initial["key"],
+                archive=initial.get("archive"), days=periods, people={
         k: dict(name=r["name"], role=r["role"], bio=r["brief"]) for k, r in initial["residents"].items()
     })

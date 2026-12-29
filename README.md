@@ -2,13 +2,13 @@
 
 ### Storyworld Explorer
 
-Start the API and web app as described below, then open [Explorer](http://localhost:3000/explorer). Pick a day and an event to inspect its action, private thought, outcome and observation. **Follow this week** keeps one resident selected across days. Playback advances a day every six seconds and stops on Sunday. This view uses the read-only Experiment 02 archive. Its API includes private journal entries for readers and must stay separate from agent prompts.
+Start the API and web app as described below, then open [Explorer](http://localhost:3000/explorer). Pick a day and an event to inspect its action, private thought, outcome and observation. **Follow character** keeps one resident selected across days. Playback advances a day every six seconds and stops on Sunday. This view uses the read-only Experiment 02 archive. Its API includes private journal entries for readers and must stay separate from agent prompts.
 
 Can a shared world produce a story when each character follows their own plans? Storyworld explores that question with three independent AI writers and one world modeller. The first two experiments are complete. The interactive simulator is in development.
 
 ## v0.1 simulator scaffold
 
-The read-only preview loads the seven saved Alderwick days and displays the cast, locations and proposed next week. Experiment 03 has no saved turns. The previous experiment files remain the source of truth. No model credentials or database are needed to preview the setup.
+The read-only preview loads the seven saved Alderwick days and displays the cast, locations and proposed next week. The previous experiment files remain the source of truth. No model credentials or database are needed to preview the setup.
 
 ### Local development
 
@@ -27,8 +27,18 @@ On other platforms start the API from `apps/api` with `uv run uvicorn storyworld
 
 - [Web](apps/web/app/page.tsx) renders a server-side Next.js preview from the FastAPI scenario endpoint.
 - [API](apps/api/storyworld/main.py) checks the source dates and cast. Its response excludes private briefs and previous turns.
-- [Agent contracts](apps/api/storyworld/domain.py) define a character's perception, proposed action and the modeller's decision. The scheduler and model providers are pending.
+- [Agent contracts](apps/api/storyworld/domain.py) define a character's perception, proposed action and the modeller's decision. The scheduler supports manual entries and scripted rehearsals. Live model providers are pending.
 - [Database](db/001_init.sql) defines runs, ordered events, links to earlier causes and private observations. For optional local PostgreSQL, copy `.env.example` to `.env`, set a local password, and run `docker compose up -d db`. The schema initializes an empty volume on first start. The service uses port 5433 on loopback. `docker compose down` preserves the volume. The preview does not write to it.
+
+### Add a story
+
+Copy [the two-character example](stories/relay-test/story.json) to `stories/<key>/story.json` and change its `key` to match the folder. Use lowercase letters, digits, hyphens and underscores. The key `alderwick` is reserved for the archive adapter. A standalone story starts at event 1 with no imported history.
+
+- Set the title, label, shared setting, ISO start date and number of days. List the daily periods in play order. The supported values are morning, afternoon and evening, each at most once.
+- Define place keys and display names. Each character in `residents` has a name, role, brief and optional aliases referring to place keys. The modeller receives the entire state, including the optional `modeller` instructions.
+- Open `/?story=relay-test` for the example setup or request `GET /api/scenarios/relay-test`. Setup excludes private briefs and modeller instructions. Explorer is an all-perspectives reader, including character briefs.
+- Run `./dev.ps1 seed relay-test` or `uv run python -m storyworld.runs --story relay-test` from the API directory for the Python command. Use the returned run ID with verify, brief, rehearse, manual and Explorer. Supply one manual entry per character. The next sequence is printed by rehearse.
+- Each run stores its own configuration. Editing a definition affects future seeds. Existing Alderwick runs recover their original metadata in memory without database migrations.
 
 ### Start a Monday run
 
@@ -44,7 +54,7 @@ Replace `<run-uuid>` with the ID printed by seed. Each seed creates an independe
 
 [The importer](snapshot.js) replays Experiment 02 through Sunday 18 May 2025. It keeps all 64 visits and orders the 21 focal events by date and local start time. Afternoon begins at noon and evening at 18:00. The last recorded stops do not establish overnight locations. The pending list is manually reviewed against the source days and must be reviewed again if the story changes.
 
-[Run storage](apps/api/storyworld/runs.py) saves the snapshot, events and observations in one transaction. The first new event will be sequence 22. Only pass the result of `monday_view(conn, run_id, actor)` to a writer. The snapshot and reader history contain private information across the cast. The setup page remains a preview independent of saved runs.
+[Run storage](apps/api/storyworld/runs.py) saves the snapshot, events and observations in one transaction. The first new event will be sequence 22. Use `opening_view(conn, run_id, actor)` for an opening perspective. The scheduler adds later observations for each subsequent turn. The snapshot and reader history contain private information across the cast. The setup page remains a preview independent of saved runs.
 
 Set `STORYWORLD_TEST_DATABASE_URL` to run PostgreSQL tests with `./dev.ps1 test`. They create temporary schemas inside rolled-back transactions. Pull request CI provides its own database.
 
@@ -75,7 +85,7 @@ Run `./dev.ps1 rehearse <run-uuid>` to exercise the next slot with scripted writ
 
 The [scheduler](apps/api/storyworld/scheduler.py) exposes `await advance(conn, run_id, writers, modeller)`. Pass an idle psycopg connection, a UUID, a dictionary of independent writers keyed by resident, and a world modeller. Each writer receives only their own view. All three propose concurrently before the modeller sees the combined intents, initial snapshot and ordered event history. The modeller must distinguish attempted actions from resolved facts and keep each observation appropriate for its recipient.
 
-One resolved period creates one event containing the three intents and shared facts, with separate causal links and private observations. The next call resumes from saved history. The clock advances through morning, afternoon and evening from 19 to 25 May. After Sunday evening the function returns `None`. A failed turn can be retried. A competing save raises `StaleTurn` so the caller can discard its proposals and check the new time before continuing.
+One resolved period creates one event containing the three intents and shared facts, with separate causal links and private observations. The next call resumes from saved history. The saved schedule determines the next date and period. After the final period the function returns `None`. A failed turn can be retried. A competing save raises `StaleTurn` so the caller can discard its proposals and check the new time before continuing.
 
 ## Experiment 02 · A Week in Alderwick
 

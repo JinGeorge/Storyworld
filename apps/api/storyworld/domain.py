@@ -6,7 +6,6 @@ from pydantic import BaseModel, ConfigDict
 
 Period = Literal["morning", "afternoon", "evening"]
 PERIODS: tuple[Period, ...] = ("morning", "afternoon", "evening")
-DAYS = 7
 
 
 class Character(BaseModel):
@@ -18,11 +17,13 @@ class Character(BaseModel):
 class Scenario(BaseModel):
     model_config = ConfigDict(extra="forbid")
     town: str
-    source: str
-    through: date
+    key: str
+    label: str
+    source: str | None = None
+    through: date | None = None
     start: date
-    days: int = DAYS
-    periods: tuple[Period, ...] = PERIODS
+    days: int
+    periods: tuple[Period, ...]
     status: Literal["not_started"] = "not_started"
     cast: list[Character]
     places: dict[str, str]

@@ -1,4 +1,4 @@
-"""Advance a saved Alderwick week one simultaneous turn at a time."""
+"""Advance a saved story one simultaneous turn at a time."""
 import asyncio
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -8,8 +8,8 @@ from psycopg import Connection
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from .domain import DAYS, PERIODS, CharacterWriter, Decision, Intent, Perception, Period, WorldModeller
-from .runs import monday_view
+from .domain import CharacterWriter, Decision, Intent, Perception, Period, WorldModeller
+from .runs import initial_state, opening_view
 
 
 class StaleTurn(RuntimeError):
@@ -24,20 +24,16 @@ class Slot:
 
 
 def _slot(initial: dict, completed: int) -> Slot | None:
-    day, period = divmod(completed, len(PERIODS))
-    if day >= DAYS:
+    day, period = divmod(completed, len(initial["periods"]))
+    if day >= initial["days"]:
         return None
     return Slot(initial["history_length"] + completed + 1,
-                date.fromisoformat(initial["start"]) + timedelta(days=day), PERIODS[period])
+                date.fromisoformat(initial["start"]) + timedelta(days=day), initial["periods"][period])
 
 
 def _load(conn: Connection, run: UUID):
+    initial = initial_state(conn, run)
     with conn.cursor(row_factory=dict_row) as cur:
-        cur.execute("SELECT initial_state FROM runs WHERE id=%s AND world_key='alderwick'", (run,))
-        row = cur.fetchone()
-        if not row:
-            raise LookupError("Unknown run")
-        initial = row["initial_state"]
         cur.execute("""SELECT seq, story_date::text AS day, period, actor, place, outcome
                        FROM events WHERE run_id=%s ORDER BY seq""", (run,))
         history = cur.fetchall()
@@ -53,7 +49,7 @@ def _load(conn: Connection, run: UUID):
 
 
 def _view(conn: Connection, run: UUID, actor: str, baseline: int, slot: Slot) -> Perception:
-    opening = monday_view(conn, run, actor)
+    opening = opening_view(conn, run, actor)
     rows = conn.execute(
         """SELECT perception FROM observations
            WHERE run_id=%s AND character_key=%s AND seq>%s AND seq<%s ORDER BY seq""",
@@ -65,15 +61,15 @@ def _view(conn: Connection, run: UUID, actor: str, baseline: int, slot: Slot) ->
                       memory=opening.memory + tuple(row[0] for row in rows))
 
 
-def _commit(conn: Connection, run: UUID, slot: Slot, intents: tuple[Intent, ...], decision: Decision):
+def _commit(conn: Connection, run: UUID, world: str, slot: Slot, intents: tuple[Intent, ...], decision: Decision):
     outcome = {"intents": [i.model_dump() for i in intents], "facts": decision.facts,
                "caused_by": decision.caused_by, "fact_actors": decision.fact_actors}
     with conn.transaction(), conn.cursor() as cur:
         # The primary key claims this slot without holding locks during provider calls.
         cur.execute("""INSERT INTO events (run_id, seq, story_date, period, actor, place, outcome)
-                       VALUES (%s,%s,%s,%s,'modeller','alderwick',%s)
+                       VALUES (%s,%s,%s,%s,'modeller',%s,%s)
                        ON CONFLICT (run_id,seq) DO NOTHING""",
-                    (run, slot.seq, slot.day, slot.period, Jsonb(outcome)))
+                    (run, slot.seq, slot.day, slot.period, world, Jsonb(outcome)))
         if not cur.rowcount:
             raise StaleTurn("Turn already saved")
         for cause in decision.caused_by:
@@ -88,7 +84,7 @@ def _commit(conn: Connection, run: UUID, slot: Slot, intents: tuple[Intent, ...]
 
 async def advance(conn: Connection, run: UUID, writers: dict[str, CharacterWriter],
                   modeller: WorldModeller) -> Slot | None:
-    """Return the committed slot, or None when the seven days are complete."""
+    """Return the committed slot, or None when the story schedule is complete."""
     with conn.transaction():
         initial, history, slot = _load(conn, run)
         if slot is None:
@@ -121,5 +117,5 @@ async def advance(conn: Connection, run: UUID, writers: dict[str, CharacterWrite
     causes = decision.caused_by
     if len(set(causes)) != len(causes) or any(c < 1 or c >= slot.seq for c in causes):
         raise ValueError("Causes must reference distinct earlier events")
-    _commit(conn, run, slot, intents, decision)
+    _commit(conn, run, initial["key"], slot, intents, decision)
     return slot

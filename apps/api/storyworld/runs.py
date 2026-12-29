@@ -1,31 +1,32 @@
-"""Create and read an immutable Monday baseline. No public writer endpoints."""
+"""Store and verify independent story runs."""
 import argparse
-import json
 import os
-import subprocess
-from pathlib import Path
 from uuid import UUID, uuid4
 
 import psycopg
 from psycopg.types.json import Jsonb
 
 from .domain import Character, Perception
-from .main import ROOT, SOURCE
+from .stories import DEFAULT, restore, snapshot as load_snapshot
+from .alderwick import reconstruct  # Compatibility for callers of the original importer.
 
 
-def reconstruct(folder: Path = SOURCE) -> dict:
-    result = subprocess.run(
-        ["node", ROOT / "snapshot.js", folder], stdout=subprocess.PIPE, check=True
-    )
-    return json.loads(result.stdout)
+def initial_state(conn, run_id: UUID) -> dict:
+    row = conn.execute("SELECT world_key, initial_state FROM runs WHERE id=%s", (run_id,)).fetchone()
+    if not row:
+        raise LookupError("Unknown run")
+    return restore(*row)
 
 
 def save(conn: psycopg.Connection, snapshot: dict) -> UUID:
+    state = snapshot["state"]
+    if state["history_length"] != len(snapshot["events"]):
+        raise ValueError("Incomplete source history")
     run_id = uuid4()
     with conn.transaction(), conn.cursor() as cur:
         cur.execute(
-            "INSERT INTO runs (id, world_key, initial_state) VALUES (%s, 'alderwick', %s)",
-            (run_id, Jsonb(snapshot["state"])),
+            "INSERT INTO runs (id, world_key, initial_state) VALUES (%s, %s, %s)",
+            (run_id, state["key"], Jsonb(state)),
         )
         for seq, event in enumerate(snapshot["events"], 1):
             cur.execute(
@@ -42,38 +43,38 @@ def save(conn: psycopg.Connection, snapshot: dict) -> UUID:
     return run_id
 
 
-def monday_view(conn: psycopg.Connection, run_id: UUID, actor: str) -> Perception:
-    row = conn.execute(
-        """SELECT initial_state->'residents'->(%s::text), initial_state->>'start',
-                  initial_state->>'setting', (initial_state->>'history_length')::int
-           FROM runs WHERE id = %s AND world_key = 'alderwick'""",
-        (actor, run_id),
-    ).fetchone()
-    if not row or not row[0]:
-        raise LookupError("Unknown run or resident")
-    resident, day, setting, limit = row
+def opening_view(conn: psycopg.Connection, run_id: UUID, actor: str) -> Perception:
+    state = initial_state(conn, run_id)
+    resident = state["residents"].get(actor)
+    if not resident:
+        raise LookupError("Unknown character")
     history = conn.execute(
-        """SELECT perception FROM observations
-           WHERE run_id = %s AND character_key = %s AND seq <= %s ORDER BY seq""",
-        (run_id, actor, limit),
+        """SELECT o.perception FROM events e LEFT JOIN observations o
+           ON o.run_id=e.run_id AND o.seq=e.seq AND o.character_key=e.actor
+           WHERE e.run_id=%s AND e.actor=%s AND e.seq<=%s ORDER BY e.seq""",
+        (run_id, actor, state["history_length"]),
     ).fetchall()
-    if len(history) != 7:
+    if any(entry is None for entry, in history):
         raise ValueError("Incomplete opening memory")
     return Perception(
-        resident=Character.model_validate(resident), day=day, period="morning",
-        memory=(setting, resident["brief"], *(entry for entry, in history)),
+        resident=Character.model_validate(resident), day=state["start"], period=state["periods"][0],
+        memory=(state["setting"], resident["brief"], *(entry for entry, in history)),
     )
+
+
+monday_view = opening_view  # Original public name.
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", type=UUID, help="Check an existing run without creating one")
+    parser.add_argument("--story", default=DEFAULT)
     args = parser.parse_args()
-    snapshot = None if args.verify else reconstruct()
+    snapshot = None if args.verify else load_snapshot(args.story)
     with psycopg.connect(os.environ.get("STORYWORLD_DATABASE_URL", "")) as conn:
         run_id = args.verify or save(conn, snapshot)
-        for actor in ("janet", "janice", "diane"):
-            view = monday_view(conn, run_id, actor)
+        for actor in initial_state(conn, run_id)["residents"]:
+            view = opening_view(conn, run_id, actor)
             print(actor, view.day, view.period)
     print("Run", run_id)
 

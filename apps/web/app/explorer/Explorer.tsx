@@ -9,14 +9,14 @@ type Moment = {
   action: string; thought: string | null; outcome: string; learned: string; reply: string | null;
 };
 type History = {
-  town: string; people: Record<string, Resident>;
+  town: string; label: string; archive?: string; key?: string; people: Record<string, Resident>;
   days: { date: string; weather?: string; period?: string; events: Moment[] }[];
 };
 const format = (date: string, weekday: "short" | "long") =>
   new Date(date).toLocaleDateString("en-GB", { weekday, day: "numeric",
     month: weekday === "long" ? "long" : undefined, timeZone: "UTC" });
 
-export default function Explorer({ history: { days, people, town } }: { history: History }) {
+export default function Explorer({ history: { days, people, town, label, archive, key } }: { history: History }) {
   const [index, setIndex] = useState(0);
   const [playing, play] = useState(false);
   const [focus, select] = useState("");
@@ -41,13 +41,13 @@ export default function Explorer({ history: { days, people, town } }: { history:
   }, [playing, index, last]);
 
   return <main className="explorer">
-    <header><strong>Storyworld <em>Explorer</em></strong><a href="/">Setup ↗</a></header>
+    <header><strong>Storyworld <em>Explorer</em></strong><a href={key ? "/?story=" + encodeURIComponent(key) : "/"}>Setup ↗</a></header>
     <div className="overview">
-      <div><small>Experiment {day.period ? "03" : "02"} · May 2025</small><h1>{town}</h1>
-        {day.period && <a href="/explorer">← Previous week</a>}</div>
-      <span>{Object.keys(people).length} residents · {days.length} {unit}{days.length === 1 ? "" : "s"} · {days.flatMap(d => d.events).length} scenes</span>
+      <div><small>{label} · {day.date.slice(0,4)}</small><h1>{town}</h1>
+        {archive && <a href="/explorer">← {archive}</a>}</div>
+      <span>{Object.keys(people).length} characters · {days.length} {unit}{days.length === 1 ? "" : "s"} · {days.flatMap(d => d.events).length} scenes</span>
     </div>
-    <nav aria-label="Week timeline">
+    <nav aria-label="Story timeline">
       {days.map((d, i) => <button key={d.date + (d.period ?? "")} onClick={() => jump(i)}
         aria-pressed={i === index}>{format(d.date,"short")}{d.period && <><br/>{d.period}</>}</button>)}
     </nav>
@@ -78,11 +78,11 @@ export default function Explorer({ history: { days, people, town } }: { history:
         <span>{person.role}</span>
         <div className="profile">
           <details key={event.actor} onToggle={e => { if (e.currentTarget.open) play(false); }}>
-            <summary>Resident profile</summary><p>{person.bio}</p>
+            <summary>Character profile</summary><p>{person.bio}</p>
           </details>
           <button aria-pressed={!!resident} onClick={() => {
             play(false); select(event.actor); follow(resident ? "" : event.actor);
-          }}>{resident ? "Following ✓" : "Follow this week"}</button>
+          }}>{resident ? "Following ✓" : "Follow character"}</button>
         </div>
         {event.thought && <blockquote>{event.thought}</blockquote>}
         <h2>Intention</h2><p>{event.action}</p>
@@ -91,6 +91,6 @@ export default function Explorer({ history: { days, people, town } }: { history:
         <h2>What they learned</h2><p>{event.learned}</p>
       </article>
     </div>
-    <footer>Playback advances one {unit} every six seconds. Follow a resident to keep their perspective.</footer>
+    <footer>Playback advances one {unit} every six seconds. Follow a character to keep their perspective.</footer>
   </main>;
 }
