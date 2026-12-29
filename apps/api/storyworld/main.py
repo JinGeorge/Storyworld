@@ -1,9 +1,12 @@
 """Read-only project preview. No database or model calls at import or startup."""
 import json
+import os
+from uuid import UUID
 from datetime import date, timedelta
 from pathlib import Path
 
-from fastapi import FastAPI
+import psycopg
+from fastapi import FastAPI, HTTPException
 
 from .domain import Character, Scenario
 
@@ -37,6 +40,22 @@ def preview(folder: Path) -> Scenario:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/api/runs/{run}/history")
+def recorded(run: UUID) -> dict:
+    from .history import history
+
+    url = os.getenv("STORYWORLD_DATABASE_URL")
+    if not url:
+        raise HTTPException(503, "Run database not configured")
+    try:
+        with psycopg.connect(url, connect_timeout=3) as conn:
+            return history(conn, run)
+    except LookupError:
+        raise HTTPException(404, "Run unavailable") from None
+    except psycopg.OperationalError:
+        raise HTTPException(503, "Run database unavailable") from None
 
 
 @app.get("/api/scenarios/alderwick")

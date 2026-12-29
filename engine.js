@@ -133,6 +133,16 @@ function load(dir) {
   return run;
 }
 
+function memory(turn, id) {
+  const move = turn.moves[id];
+  const lines = [turn.time + ' / ' + move.to, 'You attempted: ' + move.attempt, 'Private: ' + move.pov];
+  if (turn.replies?.[id]) lines.push('Your reply: ' + turn.replies[id]);
+  // Shared prose can contain whispers and off-camera information. Never send it to a writer.
+  for (const scene of turn.scenes) if (watches(scene, id, move)) lines.push(scene.observed);
+  if (turn.private?.[id]) lines.push(turn.private[id]);
+  return lines;
+}
+
 function brief(run, id) {
   const { world, turns, at } = run;
   const n = turns.length;
@@ -147,14 +157,7 @@ function brief(run, id) {
     ...(world.mode === 'daily' ? [] : Object.entries(world.places).map(([key, value]) => key + ' — ' + value)),
     'Your starting brief: ' + writer.brief
   ];
-  for (const turn of turns) {
-    const move = turn.moves[id];
-    lines.push(turn.time + ' / ' + move.to, 'You attempted: ' + move.attempt, 'Private: ' + move.pov);
-    if (turn.replies?.[id]) lines.push('Your reply: ' + turn.replies[id]);
-    // Shared prose can contain whispers and off-camera information. Never send it to a writer.
-    for (const scene of turn.scenes) if (watches(scene, id, move)) lines.push(scene.observed);
-    if (turn.private?.[id]) lines.push(turn.private[id]);
-  }
+  for (const turn of turns) lines.push(...memory(turn, id));
   if (world.mode === 'daily') return lines.concat([
     world.clock[n] + '. ' + world.weather[n] + '. Choose an ordinary moment without planning a plot.',
     'Use home, work, coop, bakery, cafe, garage, library, school, rec, surgery, laundry, pub, river, bus, highstreet or a specific local address.',
@@ -166,4 +169,4 @@ function brief(run, id) {
   return lines.join('\n');
 }
 
-module.exports = { initial, load, resolve, stage, brief, read, number };
+module.exports = { initial, load, resolve, stage, brief, memory, read, number };

@@ -27,10 +27,55 @@ On other platforms start the API from `apps/api` with `uv run uvicorn storyworld
 
 - [Web](apps/web/app/page.tsx) renders a server-side Next.js preview from the FastAPI scenario endpoint.
 - [API](apps/api/storyworld/main.py) checks the source dates and cast. Its response excludes private briefs and previous turns.
-- [Agent contracts](apps/api/storyworld/domain.py) define a character's perception, proposed action and the modeller's decision. The scheduler, model providers and state reconstruction are pending.
+- [Agent contracts](apps/api/storyworld/domain.py) define a character's perception, proposed action and the modeller's decision. The scheduler and model providers are pending.
 - [Database](db/001_init.sql) defines runs, ordered events, links to earlier causes and private observations. For optional local PostgreSQL, copy `.env.example` to `.env`, set a local password, and run `docker compose up -d db`. The schema initializes an empty volume on first start. The service uses port 5433 on loopback. `docker compose down` preserves the volume. The preview does not write to it.
 
-The proposed continuation starts on Monday 19 May 2025, with morning, afternoon and evening turns. Before starting a simulation, import the confirmed Sunday state and outstanding commitments, give each writer only their own observations, and keep all new events separate from the source files.
+### Start a Monday run
+
+Once the local database above is configured, run these commands from the repository root in PowerShell. Use a plain, unquoted password in the local `.env` file or set `STORYWORLD_DATABASE_URL` to override the local connection.
+
+```powershell
+docker compose up -d --wait db
+./dev.ps1 seed
+./dev.ps1 verify <run-uuid>
+```
+
+Replace `<run-uuid>` with the ID printed by seed. Each seed creates an independent run. Verify reopens the saved Monday morning views without reading the archive or advancing time. On other platforms set `STORYWORLD_DATABASE_URL` and run `uv run python -m storyworld.runs` from `apps/api`, adding `--verify <run-uuid>` to check a run.
+
+[The importer](snapshot.js) replays Experiment 02 through Sunday 18 May 2025. It keeps all 64 visits and orders the 21 focal events by date and local start time. Afternoon begins at noon and evening at 18:00. The last recorded stops do not establish overnight locations. The pending list is manually reviewed against the source days and must be reviewed again if the story changes.
+
+[Run storage](apps/api/storyworld/runs.py) saves the snapshot, events and observations in one transaction. The first new event will be sequence 22. Only pass the result of `monday_view(conn, run_id, actor)` to a writer. The snapshot and reader history contain private information across the cast. The setup page remains a preview independent of saved runs.
+
+Set `STORYWORLD_TEST_DATABASE_URL` to run PostgreSQL tests with `./dev.ps1 test`. They create temporary schemas inside rolled-back transactions. Pull request CI provides its own database.
+
+### Record a manual turn
+
+Use `./dev.ps1 brief <run-uuid> janet` to read Janet's current view. Repeat separately for `janice` and `diane`. Give each writer only their own view. Collect all three attempts before deciding outcomes. The modeller reviews the attempts and writes a local JSON file under `.cache`. The first turn uses sequence 22. Increase it by one per period.
+
+```json
+{
+  "run": "<run-uuid>",
+  "seq": 22,
+  "entries": {
+    "janet": {"place":"work","action":"I check my thread.","outcome":"Janet found a full reel.","learned":"You have a full reel."},
+    "janice": {"place":"home","action":"I look for my keys.","outcome":"The keys were in her bag.","learned":"Your keys are in your bag."},
+    "diane": {"place":"home","action":"I open my sewing box.","outcome":"Diane lifted the lid.","learned":"The box is open."}
+  },
+  "caused_by": []
+}
+```
+
+Replace both UUID placeholders with the same run ID. Use place keys or the resident's home/work aliases. List only earlier event numbers that caused this turn in `caused_by`. Run `./dev.ps1 manual <run-uuid> .cache/turn.json` to commit one period. Reusing a stale sequence fails. The file and the reader view contain multiple perspectives and must stay separate from writer inputs.
+
+With the API and web servers running, open `/explorer?run=<run-uuid>` for playback. The plain `/explorer` route retains Experiment 02. Use the local API only on loopback. Run history has no authentication.
+
+### Rehearse the next turn
+
+Run `./dev.ps1 rehearse <run-uuid>` to exercise the next slot with scripted writers and a scripted modeller. The rehearsal rolls back every write. Live model providers are still pending.
+
+The [scheduler](apps/api/storyworld/scheduler.py) exposes `await advance(conn, run_id, writers, modeller)`. Pass an idle psycopg connection, a UUID, a dictionary of independent writers keyed by resident, and a world modeller. Each writer receives only their own view. All three propose concurrently before the modeller sees the combined intents, initial snapshot and ordered event history. The modeller must distinguish attempted actions from resolved facts and keep each observation appropriate for its recipient.
+
+One resolved period creates one event containing the three intents and shared facts, with separate causal links and private observations. The next call resumes from saved history. The clock advances through morning, afternoon and evening from 19 to 25 May. After Sunday evening the function returns `None`. A failed turn can be retried. A competing save raises `StaleTurn` so the caller can discard its proposals and check the new time before continuing.
 
 ## Experiment 02 · A Week in Alderwick
 
