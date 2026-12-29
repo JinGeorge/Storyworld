@@ -1,7 +1,7 @@
 import Explorer from "./Explorer";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Alderwick · Storyworld Explorer" };
+export const metadata = { title: "Storyworld Explorer" };
 
 export default async function History({ searchParams }: { searchParams: Promise<{run?: string}> }) {
   const { run } = await searchParams;
@@ -13,6 +13,6 @@ export default async function History({ searchParams }: { searchParams: Promise<
   if (!response?.ok) return <main><h1>History unavailable</h1>
     <p>Check the Storyworld API and reload this page.</p><a href="/">Back to setup</a></main>;
   const history = await response.json();
-  if (!history.days.length) return <main><h1>No turns recorded yet</h1><a href="/explorer">Read the previous week</a></main>;
+  if (!history.days.length) return <main><h1>No turns recorded yet</h1><a href={"/?story=" + encodeURIComponent(history.key)}>Back to setup</a></main>;
   return <Explorer key={run ?? "archive"} history={history} />;
 }

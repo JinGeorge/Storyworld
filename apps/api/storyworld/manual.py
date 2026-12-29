@@ -72,7 +72,7 @@ def main():
             turn = Turn.model_validate_json(Path(args.value).read_text(encoding="utf-8-sig"))
             slot = asyncio.run(record(conn, args.run, turn))
     if not slot:
-        print("Week complete.")
+        print("Schedule complete.")
     elif args.command == "manual":
         print(f"Saved {slot.day} {slot.period}, event {slot.seq}.")
 

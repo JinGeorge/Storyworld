@@ -1,0 +1,15 @@
+{
+  "key": "relay-test",
+  "title": "Relay Station",
+  "label": "Engine test",
+  "start": "3100-02-28",
+  "days": 2,
+  "periods": ["afternoon", "evening"],
+  "setting": "Two operators monitor an orbital relay.",
+  "places": {"deck": "Control deck", "bay": "Service bay"},
+  "residents": {
+    "lee": {"name": "Lee", "role": "Pilot", "brief": "I lost the uplink.", "aliases": {"post": "deck"}},
+    "sam": {"name": "Sam", "role": "Technician", "brief": "I have a spare transmitter.", "aliases": {"post": "bay"}}
+  },
+  "modeller": ["The backup antenna is offline."]
+}

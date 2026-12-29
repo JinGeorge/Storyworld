@@ -20,6 +20,7 @@ try {
                 $env:STORYWORLD_DATABASE_URL = "postgresql://storyworld:$([Uri]::EscapeDataString($password))@127.0.0.1:5433/storyworld"
             }
             $options = @()
+            if ($Task -eq 'seed' -and $RunId) { $options = @('--story', $RunId) }
             if ($Task -eq 'verify') {
                 if (!$RunId) { throw 'Specify a run UUID.' }
                 $options = @('--verify', $RunId)
